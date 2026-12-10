@@ -144,6 +144,12 @@ async function loadFile(url){
   if(!response.ok)throw new Error("Datei "+url+" konnte nicht geladen werden ("+response.status+").");
   return url.endsWith(".json")?response.json():parseCSV(await response.text());
 }
+async function comparison(){
+ const data=await loadFile("data/gemeindevergleich.csv");
+ const names=["Beringen","Thayngen","Neuhausen am Rheinfall","Neunkirch"];
+ byId("comparison-chart").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.nettoschuld_i_pro_einwohner_chf)}))})),{label:"Nettoschuld I nach Gemeinde",unit:"CHF pro Einwohner"});
+ byId("comparison-table").innerHTML="<table><thead><tr><th>Gemeinde</th><th>2023</th><th>2024</th></tr></thead><tbody>"+names.map(name=>"<tr><td>"+name+"</td>"+[2023,2024].map(y=>"<td>"+fmt(number(data.find(r=>r.gemeinde===name&&number(r.jahr)===y)?.nettoschuld_i_pro_einwohner_chf))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
 async function main(){
   try{
     const [finance,tasks,schools,sources]=await Promise.all([
@@ -153,7 +159,7 @@ async function main(){
     Object.assign(state,{finance,tasks,schools,sources});
     const options=byId("school-year");options.replaceChildren();
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
-    financeView();taskCheckboxes();schoolsView();sourcesView();
+    financeView();taskCheckboxes();schoolsView();sourcesView();await comparison();
     byId("finance-metric").addEventListener("change",financeView);
     byId("finance-unit").addEventListener("change",financeView);
     byId("finance-price").addEventListener("change",financeView);
