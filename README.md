@@ -32,12 +32,13 @@ Die Webseite ist als statische **GitHub Page** konzipiert: [Finanzmonitor öffne
 Dieser Quotient umfasst den **gesamten** kommunalen Aufgabenbereich Bildung, einschliesslich schulnaher Ausgaben, und ist keine amtliche Kostenrechnung einer einzelnen Schulklasse. Kalenderjahr und Schuljahr sind nicht deckungsgleich. Die Zahlen sind ein Indikator zum Zeitvergleich.
 
 **Amtlich veröffentlichte kantonale Erhebungsdaten:**
+- 2023/24: 633 Schüler, 35 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
 - 2024/25: 637 Schüler, 35 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
 - 2025/26: 638 Schüler, 36 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 2 Sonderklassen).
 
-Quellen: [Verwaltungsbericht Kanton SH 2024](https://sh.ch/CMS/get/file/6d1ea56c-8e0f-41bc-a099-a96c443f2103#page=27), [Verwaltungsbericht 2025](https://sh.ch/CMS/get/file/3f9aec19-acc8-4db8-928d-82e5f88e453f#page=45).
+Quellen: [Verwaltungsbericht Kanton SH 2023](https://sh.ch/CMS/get/file/0be8ea6d-76bf-41cf-852f-9c7cba9dbb63#page=47), [Verwaltungsbericht Kanton SH 2024](https://sh.ch/CMS/get/file/6d1ea56c-8e0f-41bc-a099-a96c443f2103#page=27), [Verwaltungsbericht 2025](https://sh.ch/CMS/get/file/3f9aec19-acc8-4db8-928d-82e5f88e453f#page=45).
 
-Die früheren Schülerzahlen 2018–2023 sind vorerst aus der ursprünglichen Google-Tabelle übernommen; Klassenanzahlen fehlen, bis sie pro Jahr mit amtlichen Quellen belegt werden können.
+Die früheren Schülerzahlen 2018–2022 sind vorerst aus der ursprünglichen Google-Tabelle übernommen; Klassenanzahlen fehlen, bis sie pro Jahr mit amtlichen Quellen belegt werden können.
 
 ## Qualität und Herkunft
 
