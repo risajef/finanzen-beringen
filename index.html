@@ -22,8 +22,9 @@
 <section id="haushalt">
 <div class="eyebrow">FINANZENTWICKLUNG</div><h2>Ergebnis, Vermögen und Verschuldung</h2>
 <div class="controls">
-<label>Kennzahl <select id="finance-metric"><option value="jahresergebnis_chf">Jahresergebnis</option><option value="fremdkapital_chf">Fremdkapital</option><option value="finanzvermoegen_chf">Finanzvermögen</option><option value="eigenkapital_chf">Eigenkapital</option><option value="nettoschuld_i_chf">Nettoschuld I</option><option value="gesamtaufwand_chf">Gesamtaufwand</option><option value="gesamtertrag_chf">Gesamtertrag</option></select></label>
-<label>Darstellung <select id="finance-unit"><option value="million">Mio. CHF</option><option value="perperson">CHF pro Einwohner</option></select></label>
+<label>Kennzahl <select id="finance-metric"><option value="jahresergebnis_chf">Jahresergebnis</option><option value="fremdkapital_chf">Fremdkapital</option><option value="finanzvermoegen_chf">Finanzvermögen</option><option value="eigenkapital_chf">Eigenkapital</option><option value="nettoschuld_i_chf">Nettoschuld I</option><option value="gesamtaufwand_chf" selected>Gesamtaufwand</option><option value="gesamtertrag_chf">Gesamtertrag</option></select></label>
+<label>Darstellung <select id="finance-unit"><option value="million">Mio. CHF</option><option value="perperson" selected>CHF pro Einwohner</option></select></label>
+<label>Preisbasis <select id="finance-price"><option value="nominal">Nominal</option><option value="real">Inflationsbereinigt (2025)</option></select></label>
 </div>
 <div id="finance-chart" class="chartbox" aria-live="polite"></div>
 <p class="note">Grau markierte Jahre sind Budgets. Für die Bilanzwerte sind Daten erst ab 2020 vorhanden. Die Umstellung auf HRM2 im Jahr 2020 erschwert Zeitvergleiche.</p>
@@ -32,7 +33,8 @@
 <div class="eyebrow">AUFGABENBEREICHE</div><h2>Entwicklung des Nettoaufwands nach Aufgabe</h2>
 <p>Wähle die Aufgabenbereiche für die Zeitreihe. Positive Werte bedeuten Nettoaufwand, negative Nettoertrag. «Finanzen und Steuern» erwirtschaftet überwiegend Erträge.</p>
 <div class="controls">
-<label>Darstellung <select id="tasks-unit"><option value="million">Mio. CHF</option><option value="perperson">CHF pro Einwohner</option></select></label>
+<label>Darstellung <select id="tasks-unit"><option value="million">Mio. CHF</option><option value="perperson" selected>CHF pro Einwohner</option></select></label>
+<label>Preisbasis <select id="tasks-price"><option value="nominal">Nominal</option><option value="real">Inflationsbereinigt (2025)</option></select></label>
 <button type="button" id="all-tasks">Alle</button><button type="button" id="default-tasks">Auswahl zurücksetzen</button>
 </div>
 <div class="task-options" id="task-options"></div><div id="tasks-chart" class="chartbox" aria-live="polite"></div>
@@ -41,13 +43,14 @@
 <section id="schule">
 <div class="eyebrow">SCHULBILDUNG</div><h2>Was kostet eine Schulklasse?</h2>
 <p>Die folgenden Kennzahlen teilen den <strong>gesamten Nettoaufwand des Aufgabenbereichs Bildung</strong> aus einem Kalenderjahr durch die Schüler- oder Klassenzahl des in diesem Kalenderjahr beginnenden Schuljahrs. Es handelt sich um einen groben Vergleichsindikator, <strong>nicht</strong> um die Unterrichtskosten einer einzelnen Schulklasse.</p>
-<div class="controls"><label>Schuljahr <select id="school-year"><option value="2025">2025/26</option><option value="2024">2024/25</option></select></label></div>
+<div class="controls"><label>Schuljahr <select id="school-year"><option value="2025">2025/26</option><option value="2024">2024/25</option></select></label><label>Preisbasis <select id="school-price"><option value="nominal">Nominal</option><option value="real">Inflationsbereinigt (2025)</option></select></label></div>
 <div id="school-headline" class="kpis"></div>
 <h3>Kostenentwicklung pro Schüler</h3><div class="chartbox" id="school-chart"></div>
 <h3>Kostenentwicklung pro Klasse</h3><div class="chartbox" id="class-chart"></div>
 <h3>Schüler und Klassen nach Schulstufe</h3><div id="school-table" class="table-scroll"></div>
 <p class="note">Kantonale Klassenstatistik: Kindergarten, Primar, Real, Sekundarschule und Sonderklassen. Klassenzahlen sind keine Vollzeitpensen. Die Sonderklassen zählen separat; bei integrativer Beschulung bestehen Abgrenzungsfragen. Die Schülerzahlen bis 2023/24 stammen noch aus der Ausgangstabelle. Die Kantonszahlen für 2024/25 und 2025/26 sind amtlich publiziert, aber laut Kanton vor BFS-Validierung ohne Gewähr.</p>
 </section>
+<section><h2>Methodik der Inflationsbereinigung</h2><p>Reale Beträge in CHF zum Preisniveau 2025 = nominaler Betrag × 100 / Preisindex des jeweiligen Jahres (2025 = 100). Pro-Kopf-Werte werden zusätzlich durch die Einwohnerzahl des jeweiligen Jahres geteilt. Preisindex und Einwohnerzahlen stammen aus der Ausgangstabelle und sind noch nicht vollständig amtlich verifiziert. Für 2026/27 sind die Indexwerte Annahmen; fehlende Werte bleiben leer. Der allgemeine Preisindex misst nicht spezifisch die Kostenentwicklung kommunaler Leistungen.</p></section>
 <section id="quellen"><div class="eyebrow">TRANSPARENZ</div><h2>Originaldokumente und Datensätze</h2>
 <p>Die Daten liegen als maschinenlesbare CSV-Dateien vor. Quellen sind je nach Jahr zusätzlich direkt in den Dateien referenziert.</p>
 <div id="sources" class="sources"></div>

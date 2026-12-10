@@ -59,6 +59,17 @@ function graph(lines,{label="",unit="",budget=false}={}){
   const legend='<div class="legend">'+lines.map(s=>'<span style="--swatch:'+s.color+'">'+s.label+'</span>').join('')+'</div>';
   return svg+legend;
 }
+function adjusted(amount,year,real){
+  if(amount==null||!Number.isFinite(amount))return null;
+  if(!real)return amount;
+  const index=number(state.finance.find(r=>String(r.jahr)===String(year))?.preisindex_2025_100);
+  return index>0?amount*100/index:null;
+}
+function displayAmount(amount,row,per,real){
+  const v=adjusted(amount,row.jahr,real),pop=number(row.einwohner);
+  return v==null?null:per?(pop>0?v/pop:null):v/1e6;
+}
+function priceUnit(unit,real){return unit+(real?" · Preise 2025":" · nominal");}
 function financeView(){
   const y2025=state.finance.find(r=>r.jahr==="2025");
   byId("headline").innerHTML=[
@@ -68,18 +79,18 @@ function financeView(){
     card("Einwohner 2025",fmt(number(y2025.einwohner)),"Zählweise der Ausgangstabelle")
   ].join("");
   const metric=byId("finance-metric").value,per=byId("finance-unit").value==="perperson";
-  const points=state.finance.map(r=>({year:number(r.jahr),value:number(r[metric])==null?null:per?number(r[metric])/number(r.einwohner):number(r[metric])/1e6}));
-  byId("finance-chart").innerHTML=graph([{label:byId("finance-metric").selectedOptions[0].textContent,color:palette[0],points}],{label:"Finanzentwicklung",unit:per?"CHF pro Einwohner":"Mio. CHF",budget:true});
+  const real=byId("finance-price").value==="real";
+  const points=state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[metric]),r,per,real)}));
+  byId("finance-chart").innerHTML=graph([{label:byId("finance-metric").selectedOptions[0].textContent,color:palette[0],points}],{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
 function tasksView(){
-  const per=byId("tasks-unit").value==="perperson";
+  const per=byId("tasks-unit").value==="perperson",real=byId("tasks-price").value==="real";
   const cats=[...new Set(state.tasks.map(r=>r.aufgabe))];
   const series=cats.filter(c=>state.selected.has(c)).map(c=>({label:c,color:palette[cats.indexOf(c)%palette.length],points:state.tasks.filter(r=>r.aufgabe===c).map(r=>{
-    const pop=number(state.finance.find(f=>f.jahr===r.jahr)?.einwohner);
-    const amount=number(r.nettoaufwand_chf);
-    return {year:number(r.jahr),value:amount==null?null:per?amount/pop:amount/1e6};
+    const finance=state.finance.find(f=>f.jahr===r.jahr)||{jahr:r.jahr};
+    return {year:number(r.jahr),value:displayAmount(number(r.nettoaufwand_chf),finance,per,real)};
   })}));
-  byId("tasks-chart").innerHTML=graph(series,{label:"Entwicklung des Nettoaufwands nach Aufgabe",unit:per?"CHF pro Einwohner":"Mio. CHF",budget:true});
+  byId("tasks-chart").innerHTML=graph(series,{label:"Entwicklung des Nettoaufwands nach Aufgabe",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
 function taskCheckboxes(){
   const cats=[...new Set(state.tasks.map(r=>r.aufgabe))],box=byId("task-options");box.replaceChildren();
@@ -101,18 +112,18 @@ const schoolFields=[
 ];
 function schoolsView(){
   const row=state.schools.find(r=>r.jahr===byId("school-year").value);
-  const year=row.schuljahr;
+  const year=row.schuljahr,real=byId("school-price").value==="real";
   byId("school-headline").innerHTML=[
-    card("Nettoaufwand pro Schüler",money(number(row.kosten_pro_schueler_chf)),"Rechnung "+row.jahr+" / Schuljahr "+year),
-    card("Nettoaufwand pro Klasse",money(number(row.kosten_pro_klasse_chf)),"Inklusive Sonderklassen"),
+    card("Nettoaufwand pro Schüler",money(adjusted(number(row.kosten_pro_schueler_chf),row.jahr,real)),"Rechnung "+row.jahr+" / Schuljahr "+year),
+    card("Nettoaufwand pro Klasse",money(adjusted(number(row.kosten_pro_klasse_chf),row.jahr,real)),"Inklusive Sonderklassen"),
     card("Schülerinnen und Schüler",fmt(number(row.schueler_total)),"Kantonale Schulstatistik"),
     card("Klassen",fmt(number(row.klassen_total)),"Nicht gleich Vollzeitpensen")
   ].join("");
   const tbody=schoolFields.map(([label,p,k])=>'<tr><td>'+label+'</td><td>'+fmt(number(row[p]))+'</td><td>'+fmt(number(row[k]))+'</td></tr>').join("");
   byId("school-table").innerHTML='<table><thead><tr><th>Schulstufe</th><th>Schüler</th><th>Klassen</th></tr></thead><tbody>'+tbody+'<tr><th>Total</th><th>'+fmt(number(row.schueler_total))+'</th><th>'+fmt(number(row.klassen_total))+'</th></tr></tbody></table>';
-  const points=state.schools.map(r=>({year:number(r.jahr),value:number(r.kosten_pro_schueler_chf)}));
-  byId("school-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Schüler",color:palette[0],points}],{label:"Kostenentwicklung pro Schüler",unit:"CHF pro Schüler"});
-  byId("class-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Klasse",color:palette[1],points:state.schools.map(r=>({year:number(r.jahr),value:number(r.kosten_pro_klasse_chf)}))}],{label:"Kostenentwicklung pro Klasse",unit:"CHF pro Klasse"});
+  const points=state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_schueler_chf),r.jahr,real)}));
+  byId("school-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Schüler",color:palette[0],points}],{label:"Kostenentwicklung pro Schüler",unit:priceUnit("CHF pro Schüler",real)});
+  byId("class-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Klasse",color:palette[1],points:state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_klasse_chf),r.jahr,real)}))}],{label:"Kostenentwicklung pro Klasse",unit:priceUnit("CHF pro Klasse",real)});
 }
 function sourceCard(text,url,subtitle){
   if(!url)return;const a=document.createElement("a");a.className="source";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
@@ -145,6 +156,9 @@ async function main(){
     financeView();taskCheckboxes();schoolsView();sourcesView();
     byId("finance-metric").addEventListener("change",financeView);
     byId("finance-unit").addEventListener("change",financeView);
+    byId("finance-price").addEventListener("change",financeView);
+    byId("tasks-price").addEventListener("change",tasksView);
+    byId("school-price").addEventListener("change",schoolsView);
     byId("tasks-unit").addEventListener("change",tasksView);
     byId("school-year").addEventListener("change",schoolsView);
     byId("all-tasks").addEventListener("click",()=>{state.selected=new Set(state.tasks.map(x=>x.aufgabe));taskCheckboxes();});
