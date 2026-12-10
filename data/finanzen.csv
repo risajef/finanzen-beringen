@@ -1,0 +1,17 @@
+jahr,art,einwohner,jahresergebnis_chf,gesamtaufwand_chf,gesamtertrag_chf,finanzvermoegen_chf,verwaltungsvermoegen_chf,fremdkapital_chf,eigenkapital_chf,kurzfristiges_fremdkapital_chf,langfristiges_fremdkapital_chf,nettoschuld_i_chf,bruttoverschuldungsanteil_pct,preisindex_2025_100,quelle,pruefstatus
+2012,Rechnung,3809,76481,,,,,,,,,,,94.335161,,ausgangstabelle_nicht_komplett_geprueft
+2013,Rechnung,4153,70758,,,,,,,,,,,94.08181,,ausgangstabelle_nicht_komplett_geprueft
+2014,Rechnung,4328,13640,,,,,,,,,,,94.168842,,ausgangstabelle_nicht_komplett_geprueft
+2015,Rechnung,4565,15943,,,,,,,,,,,93.646649,,ausgangstabelle_nicht_komplett_geprueft
+2016,Rechnung,4668,97126,,,,,,,,,,,92.515231,,ausgangstabelle_nicht_komplett_geprueft
+2017,Rechnung,4673,43404,,,,,,,,,,,92.776327,,ausgangstabelle_nicht_komplett_geprueft
+2018,Rechnung,4822,49410,,,,,,,,,,,93.472585,,ausgangstabelle_nicht_komplett_geprueft
+2019,Rechnung,4941,-350584,23252449,22901865,,,,,,,,,93.994778,,ausgangstabelle_nicht_komplett_geprueft
+2020,Rechnung,5057,-230101,22051834,21821733,26796539.98,26299411.14,38010192.01,15085759.11,15010192.01,23000000,11213652.03,178,94.255875,https://drive.google.com/file/d/1421_nXgMG6tEDZ8WHphe_COfQAOQLlsD/view,bilanz_kernzahlen_geprueft
+2021,Rechnung,5122,1066430.01,20973046.34,22039476.35,27338369.36,27261154.95,38342101.94,16257422.37,8342101.94,30000000,11003732.58,174,93.733681,https://drive.google.com/file/d/10pKTlWn7CNFc33XW6EDiLV616hNQNCny/view,bilanz_kernzahlen_geprueft
+2022,Rechnung,5180,124425.81,24898168.45,25022594.26,27209470.34,27571039.55,35781168.7,18999341.19,8781168.7,27000000,8571698.36,144,95.213229,https://drive.google.com/file/d/1Q2hokU-xzrm8eCfEr2ukWaNxTxcSMndd/view,bilanz_kernzahlen_geprueft
+2023,Rechnung,5227,151917.59,23406818.71,23558736.3,27501568.03,25939331.75,34232034.38,19208865.4,12232034.38,22000000,6730466.35,148,98.346388,https://drive.google.com/file/d/1FrENt0yX-HjltXn5sTbiOlTwGZF0osku/view,bilanz_kernzahlen_geprueft
+2024,Rechnung,5291,-647739.59,24776378.63,24128639.04,28125899.59,27090958.88,36570424.34,18646434.13,14570424.34,22000000,8444524.75,154,100.037337,https://drive.google.com/file/d/1UQE3QeggFJqMFpFQ9sxIpDPplE2MZAXR/view,bilanz_kernzahlen_geprueft
+2025,Rechnung,5399,708994.95,26132053.74,26841048.69,30744750.08,26259403.01,37756310.69,19247842.4,8756310.69,29000000,7011560.61,146,100,https://drive.google.com/file/d/1X68vgHyN2mTqbzz6aHDPvAZRUDQgY2ed/view,bilanz_kernzahlen_geprueft
+2026,Budget,5440,-462605,25894045,25431440,,,,,,,,,100.095474,https://drive.google.com/file/d/1WorzNcQRYQMXt8GyXobx4-5ZN2e9kfst/view,budget
+2027,Budget,5480,-474455,28031375,27556920,,,,,,,,,100.095474,https://drive.google.com/file/d/1WorzNcQRYQMXt8GyXobx4-5ZN2e9kfst/view,budget
