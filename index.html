@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finanzmonitor Beringen · Gemeindefinanzen transparent</title>
+<meta name="description" content="Offene Gemeindefinanzen von Beringen: Jahresrechnungen, Schulkennzahlen, Nettoaufwand nach Aufgabenbereich und Originalquellen.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">FINANZMONITOR · BERINGEN SH</div>
+<h1>Wo steht Beringen finanziell?</h1>
+<p class="lead">Haushalt, Schulbildung und kommunale Aufgaben im Zeitvergleich – nachvollziehbar, quellengestützt und offen für Verbesserungen.</p>
+<div class="hero-meta"><span>Rechnungen bis 2025</span><span>Budgets 2026–2027</span><span>Stand 10. Dezember 2026</span></div>
+</div></header>
+<main class="wrap">
+<div class="warning"><strong>Unabhängige Auswertung, keine amtliche Publikation.</strong> Finanzdaten vor 2020 und einzelne Aufgabenbereiche sind noch nicht vollständig mit allen Originaldokumenten geprüft. Budget und Rechnung werden konsequent getrennt. Für die Schuljahre 2024/25 und 2025/26 stammen die Schüler- und Klassenzahlen aus den kantonalen Verwaltungsberichten.</div>
+<section>
+<div class="section-top"><div class="eyebrow">KENNZAHLEN</div><h2>Der Finanzhaushalt auf einen Blick</h2></div>
+<div id="headline" class="kpis"></div>
+</section>
+<section id="haushalt">
+<div class="eyebrow">FINANZENTWICKLUNG</div><h2>Ergebnis, Vermögen und Verschuldung</h2>
+<div class="controls">
+<label>Kennzahl <select id="finance-metric"><option value="jahresergebnis_chf">Jahresergebnis</option><option value="fremdkapital_chf">Fremdkapital</option><option value="finanzvermoegen_chf">Finanzvermögen</option><option value="eigenkapital_chf">Eigenkapital</option><option value="nettoschuld_i_chf">Nettoschuld I</option><option value="gesamtaufwand_chf">Gesamtaufwand</option><option value="gesamtertrag_chf">Gesamtertrag</option></select></label>
+<label>Darstellung <select id="finance-unit"><option value="million">Mio. CHF</option><option value="perperson">CHF pro Einwohner</option></select></label>
+</div>
+<div id="finance-chart" class="chartbox" aria-live="polite"></div>
+<p class="note">Grau markierte Jahre sind Budgets. Für die Bilanzwerte sind Daten erst ab 2020 vorhanden. Die Umstellung auf HRM2 im Jahr 2020 erschwert Zeitvergleiche.</p>
+</section>
+<section id="aufgaben">
+<div class="eyebrow">AUFGABENBEREICHE</div><h2>Entwicklung des Nettoaufwands nach Aufgabe</h2>
+<p>Wähle die Aufgabenbereiche für die Zeitreihe. Positive Werte bedeuten Nettoaufwand, negative Nettoertrag. «Finanzen und Steuern» erwirtschaftet überwiegend Erträge.</p>
+<div class="controls">
+<label>Darstellung <select id="tasks-unit"><option value="million">Mio. CHF</option><option value="perperson">CHF pro Einwohner</option></select></label>
+<button type="button" id="all-tasks">Alle</button><button type="button" id="default-tasks">Auswahl zurücksetzen</button>
+</div>
+<div class="task-options" id="task-options"></div><div id="tasks-chart" class="chartbox" aria-live="polite"></div>
+<p class="note">Die funktionale Gliederung stammt aus der Ausgangstabelle «Bilanz» und ist noch nicht für jedes Jahr einzeln überprüft. Aufgaben vor und nach HRM2 sind nur eingeschränkt vergleichbar.</p>
+</section>
+<section id="schule">
+<div class="eyebrow">SCHULBILDUNG</div><h2>Was kostet eine Schulklasse?</h2>
+<p>Die folgenden Kennzahlen teilen den <strong>gesamten Nettoaufwand des Aufgabenbereichs Bildung</strong> aus einem Kalenderjahr durch die Schüler- oder Klassenzahl des in diesem Kalenderjahr beginnenden Schuljahrs. Es handelt sich um einen groben Vergleichsindikator, <strong>nicht</strong> um die Unterrichtskosten einer einzelnen Schulklasse.</p>
+<div class="controls"><label>Schuljahr <select id="school-year"><option value="2025">2025/26</option><option value="2024">2024/25</option></select></label></div>
+<div id="school-headline" class="kpis"></div>
+<h3>Kostenentwicklung pro Schüler</h3><div class="chartbox" id="school-chart"></div>
+<h3>Schüler und Klassen nach Schulstufe</h3><div id="school-table" class="table-scroll"></div>
+<p class="note">Kantonale Klassenstatistik: Kindergarten, Primar, Real, Sekundarschule und Sonderklassen. Klassenzahlen sind keine Vollzeitpensen. Die Sonderklassen zählen separat; bei integrativer Beschulung bestehen Abgrenzungsfragen. Die Schülerzahlen bis 2023/24 stammen noch aus der Ausgangstabelle. Die Kantonszahlen für 2024/25 und 2025/26 sind amtlich publiziert, aber laut Kanton vor BFS-Validierung ohne Gewähr.</p>
+</section>
+<section id="quellen"><div class="eyebrow">TRANSPARENZ</div><h2>Originaldokumente und Datensätze</h2>
+<p>Die Daten liegen als maschinenlesbare CSV-Dateien vor. Quellen sind je nach Jahr zusätzlich direkt in den Dateien referenziert.</p>
+<div id="sources" class="sources"></div>
+<div class="downloads"><a href="data/finanzen.csv" download>Finanzen.csv</a><a href="data/nettoaufwand.csv" download>Nettoaufwand.csv</a><a href="data/bildung.csv" download>Bildung.csv</a><a href="data/quellen.json" download>Quellen.json</a></div>
+<p class="note">Die verlinkten Google-Drive-Kopien der Jahresrechnungen können eine Anmeldung erfordern. Die amtlichen kantonalen Schulberichte sind direkt verlinkt.</p>
+</section>
+</main>
+<footer><div class="wrap">Offene Finanzdaten für Beringen · <a href="https://github.com/risajef/finanzen-beringen">GitHub Repository</a> · Nicht amtlich</div></footer>
+<script defer src="app.js"></script>
+</body></html>
