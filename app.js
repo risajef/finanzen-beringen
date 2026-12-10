@@ -112,6 +112,7 @@ function schoolsView(){
   byId("school-table").innerHTML='<table><thead><tr><th>Schulstufe</th><th>Schüler</th><th>Klassen</th></tr></thead><tbody>'+tbody+'<tr><th>Total</th><th>'+fmt(number(row.schueler_total))+'</th><th>'+fmt(number(row.klassen_total))+'</th></tr></tbody></table>';
   const points=state.schools.map(r=>({year:number(r.jahr),value:number(r.kosten_pro_schueler_chf)}));
   byId("school-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Schüler",color:palette[0],points}],{label:"Kostenentwicklung pro Schüler",unit:"CHF pro Schüler"});
+  byId("class-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Klasse",color:palette[1],points:state.schools.map(r=>({year:number(r.jahr),value:number(r.kosten_pro_klasse_chf)}))}],{label:"Kostenentwicklung pro Klasse",unit:"CHF pro Klasse"});
 }
 function sourceCard(text,url,subtitle){
   if(!url)return;const a=document.createElement("a");a.className="source";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
