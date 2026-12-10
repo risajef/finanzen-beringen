@@ -1,0 +1,154 @@
+"use strict";
+const byId=id=>document.getElementById(id);
+const number=v=>v==null||v===""?null:Number(v);
+const fmt=(v,digits=0)=>v==null||!Number.isFinite(v)?"–":new Intl.NumberFormat("de-CH",{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);
+const money=v=>v==null?"–":"CHF "+fmt(v);
+const palette=["#96313c","#c08534","#40687b","#7561a7","#56805b","#b15475","#6f6e52","#4e8d95","#96553c","#344f8d"];
+const state={finance:[],tasks:[],schools:[],sources:{},selected:new Set(["Bildung","Soziale Sicherheit","Allgemeine Verwaltung"])};
+
+function parseCSV(raw){
+  const records=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<raw.length;i++){
+    const ch=raw[i];
+    if(quoted){if(ch==='"'&&raw[i+1]==='"'){cell+='"';i++;}else if(ch==='"'){quoted=false;}else cell+=ch;}
+    else if(ch==='"'){quoted=true;}
+    else if(ch===','){row.push(cell);cell="";}
+    else if(ch==='\n'){row.push(cell.replace(/\r$/,""));if(row.some(v=>v!==""))records.push(row);row=[];cell="";}
+    else cell+=ch;
+  }
+  if(cell||row.length){row.push(cell);records.push(row);}
+  const [headers,...data]=records;
+  return data.map(values=>Object.fromEntries(headers.map((key,i)=>[key,values[i]||null])));
+}
+function card(label,value,extra){
+  return '<article class="kpi"><div class="label">'+label+'</div><strong>'+value+'</strong><small>'+extra+'</small></article>';
+}
+function graph(lines,{label="",unit="",budget=false}={}){
+  const years=[...new Set(lines.flatMap(s=>s.points.map(p=>p.year)))].sort((a,b)=>a-b);
+  const nums=lines.flatMap(s=>s.points.filter(p=>p.value!=null).map(p=>p.value));
+  if(!nums.length)return '<p class="note">Für diese Auswahl sind keine Werte vorhanden.</p>';
+  const W=1060,H=420,L=103,R=28,T=27,B=62;
+  const lo0=Math.min(0,...nums),hi0=Math.max(0,...nums),pad=(hi0-lo0||1)*.09;
+  const lo=lo0-pad,hi=hi0+pad,span=hi-lo;
+  const ymin=years[0],ymax=years[years.length-1];
+  const x=y=>L+(y-ymin)/Math.max(1,ymax-ymin)*(W-L-R);
+  const y=v=>T+(hi-v)/span*(H-T-B);
+  let svg='<svg role="img" aria-label="'+label+'" viewBox="0 0 '+W+' '+H+'">';
+  if(budget && ymax>=2026){
+    const bx=Math.max(L,x(2026)-(W-L-R)/Math.max(1,2*(ymax-ymin)));
+    svg+='<rect x="'+bx+'" y="'+T+'" width="'+(W-R-bx)+'" height="'+(H-T-B)+'" fill="#f2f2f3"/>';
+    svg+='<text x="'+(bx+10)+'" y="'+(T+16)+'" fill="#687682" font-size="12">Budget</text>';
+  }
+  for(let j=0;j<=5;j++){
+    const v=lo+(hi-lo)*j/5,pos=y(v);
+    svg+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+pos+'" y2="'+pos+'"/>';
+    svg+='<text x="'+(L-12)+'" y="'+(pos+5)+'" text-anchor="end">'+fmt(v,Math.abs(v)<5?1:0)+'</text>';
+  }
+  for(const s of lines){
+    let group=[];
+    const render=()=>{if(!group.length)return;
+      if(group.length>1)svg+='<polyline fill="none" stroke="'+s.color+'" stroke-width="3" stroke-linejoin="round" points="'+group.map(p=>x(p.year)+','+y(p.value)).join(' ')+'"/>';
+      for(const p of group)svg+='<circle cx="'+x(p.year)+'" cy="'+y(p.value)+'" r="4" fill="'+s.color+'"><title>'+s.label+' '+p.year+': '+fmt(p.value,2)+' '+unit+'</title></circle>';
+      group=[];
+    };
+    for(const p of s.points){if(p.value==null)render();else group.push(p);}render();
+  }
+  const step=Math.max(1,Math.ceil(years.length/12));
+  years.forEach((year,i)=>{if(i%step===0||i===years.length-1)svg+='<text x="'+x(year)+'" y="'+(H-30)+'" text-anchor="middle">'+year+'</text>';});
+  svg+='<text x="'+(W-R)+'" y="'+(H-12)+'" text-anchor="end" font-size="12">'+unit+'</text></svg>';
+  const legend='<div class="legend">'+lines.map(s=>'<span style="--swatch:'+s.color+'">'+s.label+'</span>').join('')+'</div>';
+  return svg+legend;
+}
+function financeView(){
+  const y2025=state.finance.find(r=>r.jahr==="2025");
+  byId("headline").innerHTML=[
+    card("Jahresergebnis 2025",money(number(y2025.jahresergebnis_chf)),"Ertragsüberschuss"),
+    card("Nettoschuld I 2025",money(number(y2025.nettoschuld_i_chf)),"Fremdkapital minus Finanzvermögen"),
+    card("Eigenkapital 2025",money(number(y2025.eigenkapital_chf)),"Bilanz per Jahresende"),
+    card("Einwohner 2025",fmt(number(y2025.einwohner)),"Zählweise der Ausgangstabelle")
+  ].join("");
+  const metric=byId("finance-metric").value,per=byId("finance-unit").value==="perperson";
+  const points=state.finance.map(r=>({year:number(r.jahr),value:number(r[metric])==null?null:per?number(r[metric])/number(r.einwohner):number(r[metric])/1e6}));
+  byId("finance-chart").innerHTML=graph([{label:byId("finance-metric").selectedOptions[0].textContent,color:palette[0],points}],{label:"Finanzentwicklung",unit:per?"CHF pro Einwohner":"Mio. CHF",budget:true});
+}
+function tasksView(){
+  const per=byId("tasks-unit").value==="perperson";
+  const cats=[...new Set(state.tasks.map(r=>r.aufgabe))];
+  const series=cats.filter(c=>state.selected.has(c)).map(c=>({label:c,color:palette[cats.indexOf(c)%palette.length],points:state.tasks.filter(r=>r.aufgabe===c).map(r=>{
+    const pop=number(state.finance.find(f=>f.jahr===r.jahr)?.einwohner);
+    const amount=number(r.nettoaufwand_chf);
+    return {year:number(r.jahr),value:amount==null?null:per?amount/pop:amount/1e6};
+  })}));
+  byId("tasks-chart").innerHTML=graph(series,{label:"Entwicklung des Nettoaufwands nach Aufgabe",unit:per?"CHF pro Einwohner":"Mio. CHF",budget:true});
+}
+function taskCheckboxes(){
+  const cats=[...new Set(state.tasks.map(r=>r.aufgabe))],box=byId("task-options");box.replaceChildren();
+  for(const [i,cat] of cats.entries()){
+    const label=document.createElement("label"),input=document.createElement("input"),dot=document.createElement("span");
+    input.type="checkbox";input.checked=state.selected.has(cat);
+    input.addEventListener("change",()=>{input.checked?state.selected.add(cat):state.selected.delete(cat);tasksView();});
+    dot.textContent=" ● ";dot.style.color=palette[i%palette.length];
+    label.append(input,dot,document.createTextNode(cat));box.append(label);
+  }
+  tasksView();
+}
+const schoolFields=[
+  ["Kindergarten","kindergarten_schueler","kindergarten_klassen"],
+  ["Primarschule","primarschule_schueler","primarschule_klassen"],
+  ["Realschule","realschule_schueler","realschule_klassen"],
+  ["Sekundarschule","sekundarschule_schueler","sekundarschule_klassen"],
+  ["Sonderklassen","sonderklassen_schueler","sonderklassen"]
+];
+function schoolsView(){
+  const row=state.schools.find(r=>r.jahr===byId("school-year").value);
+  const year=row.schuljahr;
+  byId("school-headline").innerHTML=[
+    card("Nettoaufwand pro Schüler",money(number(row.kosten_pro_schueler_chf)),"Rechnung "+row.jahr+" / Schuljahr "+year),
+    card("Nettoaufwand pro Klasse",money(number(row.kosten_pro_klasse_chf)),"Inklusive Sonderklassen"),
+    card("Schülerinnen und Schüler",fmt(number(row.schueler_total)),"Kantonale Schulstatistik"),
+    card("Klassen",fmt(number(row.klassen_total)),"Nicht gleich Vollzeitpensen")
+  ].join("");
+  const tbody=schoolFields.map(([label,p,k])=>'<tr><td>'+label+'</td><td>'+fmt(number(row[p]))+'</td><td>'+fmt(number(row[k]))+'</td></tr>').join("");
+  byId("school-table").innerHTML='<table><thead><tr><th>Schulstufe</th><th>Schüler</th><th>Klassen</th></tr></thead><tbody>'+tbody+'<tr><th>Total</th><th>'+fmt(number(row.schueler_total))+'</th><th>'+fmt(number(row.klassen_total))+'</th></tr></tbody></table>';
+  const points=state.schools.map(r=>({year:number(r.jahr),value:number(r.kosten_pro_schueler_chf)}));
+  byId("school-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Schüler",color:palette[0],points}],{label:"Kostenentwicklung pro Schüler",unit:"CHF pro Schüler"});
+}
+function sourceCard(text,url,subtitle){
+  if(!url)return;const a=document.createElement("a");a.className="source";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  const title=document.createElement("strong");title.textContent=text;const small=document.createElement("small");small.textContent=subtitle;
+  a.append(title,small);byId("sources").append(a);
+}
+function sourcesView(){
+  const s=state.sources;for(const [year,url] of Object.entries(s.annual_accounts))sourceCard("Jahresrechnung "+year,url,"Gemeinde Beringen · Kopie auf Drive");
+  sourceCard("Budget 2027",s.budget2027,"Gemeinde Beringen · PDF");
+  sourceCard("Finanzplan 2027–2030",s.financial_plan2027_2030,"Gemeinde Beringen · PDF");
+  sourceCard("Schulstatistik 2024/25",s.schools["2024/25"],"Verwaltungsbericht des Kantons Schaffhausen");
+  sourceCard("Schulstatistik 2025/26",s.schools["2025/26"],"Verwaltungsbericht des Kantons Schaffhausen");
+  sourceCard("Schulstatistik-Archiv",s.school_archive,"Kanton Schaffhausen · ältere Schuljahre");
+  sourceCard("Ausgangstabelle «Bilanz»",s.original_table,"Google Sheets");
+}
+async function loadFile(url){
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Datei "+url+" konnte nicht geladen werden ("+response.status+").");
+  return url.endsWith(".json")?response.json():parseCSV(await response.text());
+}
+async function main(){
+  try{
+    const [finance,tasks,schools,sources]=await Promise.all([
+      loadFile("data/finanzen.csv"),loadFile("data/nettoaufwand.csv"),
+      loadFile("data/bildung.csv"),loadFile("data/quellen.json")
+    ]);
+    Object.assign(state,{finance,tasks,schools,sources});
+    financeView();taskCheckboxes();schoolsView();sourcesView();
+    byId("finance-metric").addEventListener("change",financeView);
+    byId("finance-unit").addEventListener("change",financeView);
+    byId("tasks-unit").addEventListener("change",tasksView);
+    byId("school-year").addEventListener("change",schoolsView);
+    byId("all-tasks").addEventListener("click",()=>{state.selected=new Set(state.tasks.map(x=>x.aufgabe));taskCheckboxes();});
+    byId("default-tasks").addEventListener("click",()=>{state.selected=new Set(["Bildung","Soziale Sicherheit","Allgemeine Verwaltung"]);taskCheckboxes();});
+  }catch(e){
+    byId("headline").textContent="Die Datendateien konnten nicht geladen werden. Öffne das Dashboard über GitHub Pages, nicht direkt als lokale HTML-Datei.";
+    console.error(e);
+  }
+}
+main();
