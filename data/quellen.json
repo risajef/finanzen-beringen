@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-10",
+  "original_table": "https://docs.google.com/spreadsheets/d/1fozR4aMDk4EUMdLx-J3-uOmvE3E-w45Ybo3PBJK0X50/edit",
+  "annual_accounts": {
+    "2020": "https://drive.google.com/file/d/1421_nXgMG6tEDZ8WHphe_COfQAOQLlsD/view",
+    "2021": "https://drive.google.com/file/d/10pKTlWn7CNFc33XW6EDiLV616hNQNCny/view",
+    "2022": "https://drive.google.com/file/d/1Q2hokU-xzrm8eCfEr2ukWaNxTxcSMndd/view",
+    "2023": "https://drive.google.com/file/d/1FrENt0yX-HjltXn5sTbiOlTwGZF0osku/view",
+    "2024": "https://drive.google.com/file/d/1UQE3QeggFJqMFpFQ9sxIpDPplE2MZAXR/view",
+    "2025": "https://drive.google.com/file/d/1X68vgHyN2mTqbzz6aHDPvAZRUDQgY2ed/view"
+  },
+  "budget2027": "https://drive.google.com/file/d/1WorzNcQRYQMXt8GyXobx4-5ZN2e9kfst/view",
+  "financial_plan2027_2030": "https://drive.google.com/file/d/1s9vPJO1GwcN9PRwXGuELRuSpaujGHMHu/view",
+  "schools": {
+    "2024/25": "https://sh.ch/CMS/get/file/6d1ea56c-8e0f-41bc-a099-a96c443f2103#page=27",
+    "2025/26": "https://sh.ch/CMS/get/file/3f9aec19-acc8-4db8-928d-82e5f88e453f#page=45"
+  },
+  "school_archive": "https://schule.sh.ch/CMS/Webseite/Schulportal-Kanton-Schaffhausen/Schulorganisation/Sch-lerinnen-und-Sch-ler/Sch-lerstatistik-5811319-DE.html",
+  "notes": [
+    "Google Drive-Dokumente benötigen gegebenenfalls Anmeldung.",
+    "Aufgaben-Nettoaufwand und ältere Schülerzahlen stammen aus der privaten Ausgangstabelle und sind noch nicht vollständig mit jedem Originalbeleg abgeglichen.",
+    "Schuldposition Nettoschuld I = Fremdkapital minus Finanzvermögen.",
+    "Der Bildungskostenquotient ist eine Näherung: Bildungsausgaben aus dem Kalenderjahr geteilt durch Klassen beziehungsweise Schüler im darin beginnenden Schuljahr.",
+    "Die Klassenzahlen enthalten Kindergarten, Primar, Real, Sekundarschule und Sonderklassen, nicht Vollzeitäquivalente.",
+    "Die kantonalen Verwaltungsberichte weisen darauf hin, dass ihre Klassenzahlen vor BFS-Validierung ohne Gewähr sind."
+  ]
+}
