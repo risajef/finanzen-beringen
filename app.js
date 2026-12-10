@@ -140,6 +140,8 @@ async function main(){
       loadFile("data/bildung.csv"),loadFile("data/quellen.json")
     ]);
     Object.assign(state,{finance,tasks,schools,sources});
+    const options=byId("school-year");options.replaceChildren();
+    state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
     financeView();taskCheckboxes();schoolsView();sourcesView();
     byId("finance-metric").addEventListener("change",financeView);
     byId("finance-unit").addEventListener("change",financeView);
