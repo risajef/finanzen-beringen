@@ -23,13 +23,16 @@ function parseCSV(raw){
 function card(label,value,extra){
   return '<article class="kpi"><div class="label">'+label+'</div><strong>'+value+'</strong><small>'+extra+'</small></article>';
 }
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 function graph(lines,{label="",unit="",budget=false}={}){
   const years=[...new Set(lines.flatMap(s=>s.points.map(p=>p.year)))].sort((a,b)=>a-b);
   const nums=lines.flatMap(s=>s.points.filter(p=>p.value!=null).map(p=>p.value));
   if(!nums.length)return '<p class="note">Für diese Auswahl sind keine Werte vorhanden.</p>';
   const W=1060,H=420,L=103,R=28,T=27,B=62;
-  const lo0=Math.min(0,...nums),hi0=Math.max(0,...nums),pad=(hi0-lo0||1)*.09;
-  const lo=lo0-pad,hi=hi0+pad,span=hi-lo;
+  const lo0=Math.min(0,...nums),hi0=Math.max(0,...nums);
+  const raw=(hi0-lo0||1)/6,mag=10**Math.floor(Math.log10(raw));
+  const tick=[1,2,2.5,5,10].map(v=>v*mag).find(v=>v>=raw)||10*mag;
+  const lo=Math.floor(lo0/tick)*tick,hi=Math.max(lo+tick,Math.ceil(hi0/tick)*tick),span=hi-lo;
   const ymin=years[0],ymax=years[years.length-1];
   const x=y=>L+(y-ymin)/Math.max(1,ymax-ymin)*(W-L-R);
   const y=v=>T+(hi-v)/span*(H-T-B);
@@ -39,16 +42,20 @@ function graph(lines,{label="",unit="",budget=false}={}){
     svg+='<rect x="'+bx+'" y="'+T+'" width="'+(W-R-bx)+'" height="'+(H-T-B)+'" fill="#f2f2f3"/>';
     svg+='<text x="'+(bx+10)+'" y="'+(T+16)+'" fill="#687682" font-size="12">Budget</text>';
   }
-  for(let j=0;j<=5;j++){
-    const v=lo+(hi-lo)*j/5,pos=y(v);
-    svg+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+pos+'" y2="'+pos+'"/>';
-    svg+='<text x="'+(L-12)+'" y="'+(pos+5)+'" text-anchor="end">'+fmt(v,Math.abs(v)<5?1:0)+'</text>';
+  for(let j=0;j<=Math.round(span/tick);j++){
+    const v=lo+j*tick,pos=y(v);
+    svg+='<line class="gridline'+(Math.abs(v)<tick/100?' zero-line':'')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+pos+'" y2="'+pos+'"/>';
+    svg+='<text x="'+(L-12)+'" y="'+(pos+5)+'" text-anchor="end">'+fmt(v,Math.max(0,Math.min(6,-Math.floor(Math.log10(tick))+ (tick/mag===2.5?1:0))))+'</text>';
   }
   for(const s of lines){
     let group=[];
     const render=()=>{if(!group.length)return;
       if(group.length>1)svg+='<polyline fill="none" stroke="'+s.color+'" stroke-width="3" stroke-linejoin="round" points="'+group.map(p=>x(p.year)+','+y(p.value)).join(' ')+'"/>';
-      for(const p of group)svg+='<circle cx="'+x(p.year)+'" cy="'+y(p.value)+'" r="4" fill="'+s.color+'"><title>'+s.label+' '+p.year+': '+fmt(p.value,2)+' '+unit+'</title></circle>';
+      for(const p of group){
+        const title=esc(s.label+" · "+p.year+": "+fmt(p.value,unit.startsWith("Mio.")?6:2)+" "+unit+(p.raw!=null?" | Originalbetrag: "+money(p.raw):"")+(p.source?" · Quelle öffnen":""));
+        const point='<circle class="chart-point" tabindex="0" aria-label="'+title+'" cx="'+x(p.year)+'" cy="'+y(p.value)+'" r="5" fill="'+s.color+'"><title>'+title+'</title></circle>';
+        svg+=p.source&&/^https:\/\//.test(p.source)?'<a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">'+point+'</a>':point;
+      }
       group=[];
     };
     for(const p of s.points){if(p.value==null)render();else group.push(p);}render();
@@ -92,15 +99,15 @@ function financeView(){
   ].join("");
   const per=byId("finance-unit").value==="perperson";
   const real=byId("finance-price").value==="real";
-  const series=financeMetrics.flatMap(([key,label],i)=>financeSelected.has(key)?[{label,color:palette[i],points:state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[key]),r,per,real)}))}]:[]);
+  const series=financeMetrics.flatMap(([key,label],i)=>financeSelected.has(key)?[{label,color:palette[i],points:state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[key]),r,per,real),raw:number(r[key]),source:r.quelle}))}]:[]);
   byId("finance-chart").innerHTML=graph(series,{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
 function tasksView(){
   const per=byId("tasks-unit").value==="perperson",real=byId("tasks-price").value==="real";
   const cats=[...new Set(state.tasks.map(r=>r.aufgabe))];
-  const series=cats.filter(c=>state.selected.has(c)).map(c=>({label:c,color:palette[cats.indexOf(c)%palette.length],points:state.tasks.filter(r=>r.aufgabe===c).map(r=>{
+  const series=cats.filter(c=>state.selected.has(c)).map(c=>({label:c==="Finanzen und Steuern"?c+" (Nettoertrag)":c,color:palette[cats.indexOf(c)%palette.length],points:state.tasks.filter(r=>r.aufgabe===c).map(r=>{
     const finance=state.finance.find(f=>f.jahr===r.jahr)||{jahr:r.jahr};
-    return {year:number(r.jahr),value:displayAmount(number(r.nettoaufwand_chf),finance,per,real)};
+    return {year:number(r.jahr),value:displayAmount(c==="Finanzen und Steuern"?-number(r.nettoaufwand_chf):number(r.nettoaufwand_chf),finance,per,real),raw:number(r.nettoaufwand_chf),source:r.quelle};
   })}));
   byId("tasks-chart").innerHTML=graph(series,{label:"Entwicklung des Nettoaufwands nach Aufgabe",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
@@ -133,9 +140,9 @@ function schoolsView(){
   ].join("");
   const tbody=schoolFields.map(([label,p,k])=>'<tr><td>'+label+'</td><td>'+fmt(number(row[p]))+'</td><td>'+fmt(number(row[k]))+'</td></tr>').join("");
   byId("school-table").innerHTML='<table><thead><tr><th>Schulstufe</th><th>Schüler</th><th>Klassen</th></tr></thead><tbody>'+tbody+'<tr><th>Total</th><th>'+fmt(number(row.schueler_total))+'</th><th>'+fmt(number(row.klassen_total))+'</th></tr></tbody></table>';
-  const points=state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_schueler_chf),r.jahr,real)}));
+  const points=state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_schueler_chf),r.jahr,real),source:r.klassen_quelle||r.schueler_quelle}));
   byId("school-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Schüler",color:palette[0],points}],{label:"Kostenentwicklung pro Schüler",unit:priceUnit("CHF pro Schüler",real)});
-  byId("class-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Klasse",color:palette[1],points:state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_klasse_chf),r.jahr,real)}))}],{label:"Kostenentwicklung pro Klasse",unit:priceUnit("CHF pro Klasse",real)});
+  byId("class-chart").innerHTML=graph([{label:"Nettoaufwand Bildung pro Klasse",color:palette[1],points:state.schools.map(r=>({year:number(r.jahr),value:adjusted(number(r.kosten_pro_klasse_chf),r.jahr,real),source:r.klassen_quelle||r.schueler_quelle}))}],{label:"Kostenentwicklung pro Klasse",unit:priceUnit("CHF pro Klasse",real)});
 }
 function sourceCard(text,url,subtitle){
   if(!url)return;const a=document.createElement("a");a.className="source";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
@@ -159,13 +166,13 @@ async function loadFile(url){
 async function comparison(){
  const data=await loadFile("data/gemeindevergleich.csv");
  const names=["Beringen","Thayngen","Neuhausen am Rheinfall","Neunkirch"];
- byId("comparison-chart").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.nettoschuld_i_pro_einwohner_chf)}))})),{label:"Nettoschuld I nach Gemeinde",unit:"CHF pro Einwohner"});
+ byId("comparison-chart").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.nettoschuld_i_pro_einwohner_chf),source:r.quelle}))})),{label:"Nettoschuld I nach Gemeinde",unit:"CHF pro Einwohner"});
  byId("comparison-table").innerHTML="<table><thead><tr><th>Gemeinde</th><th>2023</th><th>2024</th></tr></thead><tbody>"+names.map(name=>"<tr><td>"+name+"</td>"+[2023,2024].map(y=>"<td>"+fmt(number(data.find(r=>r.gemeinde===name&&number(r.jahr)===y)?.nettoschuld_i_pro_einwohner_chf))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
 }
 async function classComparison(){
  const data=await loadFile("data/klassenvergleich.csv");
  const names=[...new Set(data.map(r=>r.gemeinde))];
- byId("class-comparison").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.klassen_total)}))})),{label:"Klassenzahlen im Gemeindevergleich",unit:"Klassen"});
+ byId("class-comparison").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:r.gemeinde==="Beringen"&&number(r.klassen_total)!=null?number(r.klassen_total)*1000/number(state.finance.find(f=>f.jahr===r.jahr)?.einwohner):null,source:r.quelle}))})),{label:"Klassenzahlen im Gemeindevergleich",unit:"Klassen pro 1’000 Einwohner"});
 }
 async function main(){
   try{
