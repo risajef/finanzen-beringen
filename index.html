@@ -22,10 +22,11 @@
 <section id="haushalt">
 <div class="eyebrow">FINANZENTWICKLUNG</div><h2>Ergebnis, Vermögen und Verschuldung</h2>
 <div class="controls">
-<label>Kennzahl <select id="finance-metric"><option value="jahresergebnis_chf">Jahresergebnis</option><option value="fremdkapital_chf">Fremdkapital</option><option value="finanzvermoegen_chf">Finanzvermögen</option><option value="eigenkapital_chf">Eigenkapital</option><option value="nettoschuld_i_chf">Nettoschuld I</option><option value="gesamtaufwand_chf" selected>Gesamtaufwand</option><option value="gesamtertrag_chf">Gesamtertrag</option></select></label>
+<button type="button" id="finance-all">Alle Kennzahlen</button><button type="button" id="finance-reset">Auswahl zurücksetzen</button>
 <label>Darstellung <select id="finance-unit"><option value="million">Mio. CHF</option><option value="perperson" selected>CHF pro Einwohner</option></select></label>
 <label>Preisbasis <select id="finance-price"><option value="nominal">Nominal</option><option value="real">Inflationsbereinigt (2025)</option></select></label>
 </div>
+<div class="task-options" id="finance-options" role="group" aria-label="Kennzahlen auswählen"></div>
 <div id="finance-chart" class="chartbox" aria-live="polite"></div>
 <p class="note">Grau markierte Jahre sind Budgets. Für die Bilanzwerte sind Daten erst ab 2020 vorhanden. Die Umstellung auf HRM2 im Jahr 2020 erschwert Zeitvergleiche.</p>
 </section>

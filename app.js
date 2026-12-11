@@ -70,6 +70,18 @@ function displayAmount(amount,row,per,real){
   return v==null?null:per?(pop>0?v/pop:null):v/1e6;
 }
 function priceUnit(unit,real){return unit+(real?" · Preise 2025":" · nominal");}
+const financeMetrics=[["jahresergebnis_chf","Jahresergebnis"],["fremdkapital_chf","Fremdkapital"],["finanzvermoegen_chf","Finanzvermögen"],["eigenkapital_chf","Eigenkapital"],["nettoschuld_i_chf","Nettoschuld I"],["gesamtaufwand_chf","Gesamtaufwand"],["gesamtertrag_chf","Gesamtertrag"]];
+const financeSelected=new Set(["gesamtaufwand_chf","gesamtertrag_chf"]);
+function financeChoices(){
+ const box=byId("finance-options");box.replaceChildren();
+ financeMetrics.forEach(([key,name],i)=>{
+  const label=document.createElement("label"),input=document.createElement("input"),dot=document.createElement("span");
+  input.type="checkbox";input.checked=financeSelected.has(key);
+  input.addEventListener("change",()=>{input.checked?financeSelected.add(key):financeSelected.delete(key);financeView();});
+  dot.textContent=" ● ";dot.style.color=palette[i];label.append(input,dot,document.createTextNode(name));box.append(label);
+ });
+ financeView();
+}
 function financeView(){
   const y2025=state.finance.find(r=>r.jahr==="2025");
   byId("headline").innerHTML=[
@@ -78,10 +90,10 @@ function financeView(){
     card("Eigenkapital 2025",money(number(y2025.eigenkapital_chf)),"Bilanz per Jahresende"),
     card("Einwohner 2025",fmt(number(y2025.einwohner)),"Zählweise der Ausgangstabelle")
   ].join("");
-  const metric=byId("finance-metric").value,per=byId("finance-unit").value==="perperson";
+  const per=byId("finance-unit").value==="perperson";
   const real=byId("finance-price").value==="real";
-  const points=state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[metric]),r,per,real)}));
-  byId("finance-chart").innerHTML=graph([{label:byId("finance-metric").selectedOptions[0].textContent,color:palette[0],points}],{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
+  const series=financeMetrics.flatMap(([key,label],i)=>financeSelected.has(key)?[{label,color:palette[i],points:state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[key]),r,per,real)}))}]:[]);
+  byId("finance-chart").innerHTML=graph(series,{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
 function tasksView(){
   const per=byId("tasks-unit").value==="perperson",real=byId("tasks-price").value==="real";
@@ -159,8 +171,9 @@ async function main(){
     Object.assign(state,{finance,tasks,schools,sources});
     const options=byId("school-year");options.replaceChildren();
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
-    financeView();taskCheckboxes();schoolsView();sourcesView();await comparison();
-    byId("finance-metric").addEventListener("change",financeView);
+    financeChoices();taskCheckboxes();schoolsView();sourcesView();await comparison();
+    byId("finance-all").addEventListener("click",()=>{financeMetrics.forEach(([key])=>financeSelected.add(key));financeChoices();});
+    byId("finance-reset").addEventListener("click",()=>{financeSelected.clear();financeSelected.add("gesamtaufwand_chf");financeSelected.add("gesamtertrag_chf");financeChoices();});
     byId("finance-unit").addEventListener("change",financeView);
     byId("finance-price").addEventListener("change",financeView);
     byId("tasks-price").addEventListener("change",tasksView);
