@@ -174,6 +174,11 @@ async function classComparison(){
  const names=[...new Set(data.map(r=>r.gemeinde))];
  byId("class-comparison").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:r.gemeinde==="Beringen"&&number(r.klassen_total)!=null?number(r.klassen_total)*1000/number(state.finance.find(f=>f.jahr===r.jahr)?.einwohner):null,source:r.quelle}))})),{label:"Klassenzahlen im Gemeindevergleich",unit:"Klassen pro 1’000 Einwohner"});
 }
+async function planView(){
+ const data=await loadFile("data/finanzplan.csv");
+ const render=()=>{const per=byId("plan-unit").value==="perperson";const metrics=[["nettoschuld_pro_einwohner","Nettoschuld I",17],["darlehen_chf","Darlehensschulden",18],["verwaltungsvermoegen_abschreibbar_chf","Abzuschreibendes Verwaltungsvermögen",18],["jahresergebnis_chf","Jahresergebnis",9]];
+ byId("plan-chart").innerHTML=graph(metrics.map(([key,label,page],i)=>({label,color:palette[i],points:data.map(r=>({year:number(r.jahr),value:key==="nettoschuld_pro_einwohner"?(per?number(r[key]):number(r[key])*number(r.einwohner)/1e6):(per?number(r[key])/number(r.einwohner):number(r[key])/1e6),source:r.quelle+"#page="+page}))})),{label:"Finanzplan 2026–2029",unit:per?"CHF pro Einwohner":"Mio. CHF"});};byId("plan-unit").addEventListener("change",render);render();
+}
 async function main(){
   try{
     const [finance,tasks,schools,sources]=await Promise.all([
@@ -183,7 +188,7 @@ async function main(){
     Object.assign(state,{finance,tasks,schools,sources});
     const options=byId("school-year");options.replaceChildren();
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
-    financeChoices();taskCheckboxes();schoolsView();sourcesView();await comparison();await classComparison();
+    financeChoices();taskCheckboxes();schoolsView();sourcesView();await comparison();await classComparison();await planView();
     byId("finance-all").addEventListener("click",()=>{financeMetrics.forEach(([key])=>financeSelected.add(key));financeChoices();});
     byId("finance-reset").addEventListener("click",()=>{financeSelected.clear();financeSelected.add("gesamtaufwand_chf");financeSelected.add("gesamtertrag_chf");financeChoices();});
     byId("finance-unit").addEventListener("change",financeView);
