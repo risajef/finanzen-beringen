@@ -10,7 +10,7 @@ Offene Finanzdaten und interaktives Dashboard für Beringen (SH). Die statische 
 | `data/nettoaufwand.csv` | Nettoaufwand für die zehn funktionalen Aufgabenbereiche |
 | `data/bildung.csv` | Schüler, Klassen und Bildungsaufwand in Beringen für 2018/19–2025/26 |
 | `data/gemeindevergleich.csv` | Ergebnis, vier Bilanzpositionen, Nettoschuld I und Bildungsaufwand 2023–2025 für Beringen, Thayngen, Neuhausen am Rheinfall und Neunkirch |
-| `data/klassenvergleich.csv` | Klassenzahlen der vier Gemeinden für 2020/21–2025/26 |
+| `data/klassenvergleich.csv` | Klassenzahlen und kantonale Einwohnerzahlen der vier Gemeinden für den Vergleich pro 1’000 Einwohner, 2020/21–2025/26 |
 | `data/finanzplan.csv` | Beringer Finanzplan 2027–2030 mit Budgetstand 2026 |
 | `data/quellen.json` | Links zu den amtlichen Publikationen |
 
