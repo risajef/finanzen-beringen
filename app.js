@@ -4,7 +4,7 @@ const number=v=>v==null||v===""?null:Number(v);
 const fmt=(v,digits=0)=>v==null||!Number.isFinite(v)?"–":new Intl.NumberFormat("de-CH",{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);
 const money=v=>v==null?"–":"CHF "+fmt(v);
 const quotient=(amount,denominator)=>amount!=null&&denominator>0?amount/denominator:null;
-const palette=["#96313c","#c08534","#40687b","#7561a7","#56805b","#b15475","#6f6e52","#4e8d95","#96553c","#344f8d"];
+const palette = Array.from({ length: 10 }, (_, index) => `var(--series-${index + 1})`);
 const state={finance:[],tasks:[],schools:[],sources:{},selected:new Set(["Bildung","Soziale Sicherheit","Allgemeine Verwaltung"])};
 
 function parseCSV(raw){
@@ -40,8 +40,8 @@ function graph(lines,{label="",unit="",budget=false}={}){
   let svg='<svg role="img" aria-label="'+label+'" viewBox="0 0 '+W+' '+H+'">';
   if(budget && ymax>=2026){
     const bx=Math.max(L,x(2026)-(W-L-R)/Math.max(1,2*(ymax-ymin)));
-    svg+='<rect x="'+bx+'" y="'+T+'" width="'+(W-R-bx)+'" height="'+(H-T-B)+'" fill="#f2f2f3"/>';
-    svg+='<text x="'+(bx+10)+'" y="'+(T+16)+'" fill="#687682" font-size="12">Budget</text>';
+    svg+='<rect x="'+bx+'" y="'+T+'" width="'+(W-R-bx)+'" height="'+(H-T-B)+'" class="chart-budget"/>';
+    svg+='<text x="'+(bx+10)+'" y="'+(T+16)+'" font-size="12">Budget</text>';
   }
   for(let j=0;j<=Math.round(span/tick);j++){
     const v=lo+j*tick,pos=y(v);

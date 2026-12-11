@@ -2,25 +2,26 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Finanzmonitor Beringen · Gemeindefinanzen transparent</title>
 <meta name="description" content="Offene Gemeindefinanzen von Beringen: Jahresrechnungen, Schulkennzahlen, Nettoaufwand nach Aufgabenbereich und Originalquellen.">
+<link rel="icon" href="https://retoweber.info/favicon.ico">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<div class="eyebrow">FINANZMONITOR · BERINGEN SH</div>
-<h1>Wo steht Beringen finanziell?</h1>
-<p class="lead">Haushalt, Schulbildung und kommunale Aufgaben im Zeitvergleich – nachvollziehbar, quellengestützt und offen für Verbesserungen.</p>
-<div class="hero-meta"><span>Rechnungen bis 2025</span><span>Budgets 2026–2027</span><span>Stand 11. Dezember 2026</span></div>
+<h1>Finanzmonitor Beringen</h1>
+<p class="lead">Gemeindefinanzen, Schulbildung und Nettoaufwand nach Aufgabenbereich im Zeitvergleich.</p>
+<p class="hero-meta">Rechnungen bis 2025 · Budgets 2026–2027 · Stand 11. Dezember 2026</p>
 </div></header>
 <main class="wrap">
 <div class="warning"><strong>Unabhängige Auswertung amtlicher Daten.</strong> Die Beträge stammen aus Gemeinderechnungen und kantonalen Finanzstatistiken. Der Schulvergleich verwendet die kantonale Schüler- und Klassenstatistik.</div>
 <section>
-<div class="section-top"><div class="eyebrow">KENNZAHLEN</div><h2>Der Finanzhaushalt auf einen Blick</h2></div>
+<h2>Der Finanzhaushalt auf einen Blick</h2>
 <div id="headline" class="kpis"></div>
 </section>
 <section id="haushalt">
-<div class="eyebrow">FINANZENTWICKLUNG</div><h2>Ergebnis, Vermögen und Verschuldung</h2>
+<h2>Ergebnis, Vermögen und Verschuldung</h2>
 <div class="controls">
 <button type="button" id="finance-all">Alle Kennzahlen</button><button type="button" id="finance-reset">Auswahl zurücksetzen</button>
 <label>Darstellung <select id="finance-unit"><option value="million">Mio. CHF</option><option value="perperson" selected>CHF pro Einwohner</option></select></label>
@@ -41,7 +42,7 @@
 <p class="note">Für Pro-Kopf-Werte gilt die kantonale Einwohnerzahl am Jahresende. Für Beringen 2025 sind dies 5’402 Personen. Die Gemeinderechnung verwendet 5’399. <a href="data/gemeindevergleich.csv" download>Vergleichsdaten als CSV</a></p>
 </section>
 <section id="finanzplan"><h2>Finanzplan 2027–2030</h2><p>Die Übersicht enthält auch den Budgetstand 2026. Der absolute Betrag der Nettoschuld ist aus gerundeten Pro-Kopf-Werten und der geplanten Einwohnerzahl abgeleitet.</p><div class="controls"><label>Darstellung <select id="plan-unit"><option value="perperson">CHF pro Einwohner</option><option value="million">Mio. CHF</option></select></label></div><div class="chartbox" id="plan-chart"></div><p><a href="https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Finanzplan%202027-2030.pdf#page=17">Amtlicher Finanzplan, S. 17–18</a> · <a href="data/finanzplan.csv">CSV</a></p></section><section id="aufgaben">
-<div class="eyebrow">AUFGABENBEREICHE</div><h2>Entwicklung des Nettoaufwands nach Aufgabe</h2>
+<h2>Entwicklung des Nettoaufwands nach Aufgabe</h2>
 <p>Wähle die Aufgabenbereiche für die Zeitreihe. Positive Werte bedeuten Nettoaufwand, negative Nettoertrag. «Finanzen und Steuern» wird mit umgekehrtem Vorzeichen als Nettoertrag dargestellt. Die CSV behält das buchhalterische Vorzeichen.</p>
 <div class="controls">
 <label>Darstellung <select id="tasks-unit"><option value="million">Mio. CHF</option><option value="perperson" selected>CHF pro Einwohner</option></select></label>
@@ -52,7 +53,7 @@
 <p class="note">Massgebend ist die funktionale Gliederung der amtlichen Rechnungen. Mit der Umstellung auf HRM2 im Jahr 2020 änderte sich die Abgrenzung einzelner Aufgabenbereiche.</p>
 </section>
 <section id="schule">
-<div class="eyebrow">SCHULBILDUNG</div><h2>Was kostet eine Schulklasse?</h2>
+<h2>Was kostet eine Schulklasse?</h2>
 <p>Die Kennzahlen teilen den <strong>gesamten Nettoaufwand des Aufgabenbereichs Bildung</strong> aus einem Kalenderjahr durch die Schüler- oder Klassenzahl des im selben Kalenderjahr beginnenden Schuljahrs. Der Nettoaufwand umfasst auch Schulgebäude, Beiträge an Schulverbände und weitere Leistungen im Aufgabenbereich Bildung.</p>
 <div class="controls"><label>Schuljahr <select id="school-year"><option value="2025">2025/26</option><option value="2024">2024/25</option></select></label><label>Preisbasis <select id="school-price"><option value="nominal">Nominal</option><option value="real">Inflationsbereinigt (2025)</option></select></label></div>
 <div id="school-headline" class="kpis"></div>
@@ -73,7 +74,7 @@
 <p class="note">Die kantonale Schulstatistik zählt Klassen. Teilzeitpensen und integrative Beschulung beeinflussen die Vergleichbarkeit.</p>
 </section>
 <section><h2>Methodik der Inflationsbereinigung</h2><p>Reale Beträge entsprechen dem nominalen Betrag × 100 geteilt durch das Jahresmittel des Landesindexes der Konsumentenpreise (2025 = 100). Die Inflationsbereinigung ist für abgeschlossene Rechnungsjahre verfügbar. Die Gemeindevergleiche zeigen nominale Beträge. <a href="https://statistik.admin.ch/de/asset/37071049">BFS-Indexreihe</a></p></section>
-<section id="quellen"><div class="eyebrow">TRANSPARENZ</div><h2>Originaldokumente und Datensätze</h2>
+<section id="quellen"><h2>Originaldokumente und Datensätze</h2>
 <p>Die Daten liegen als maschinenlesbare CSV-Dateien vor. Quellen sind je nach Jahr zusätzlich direkt in den Dateien referenziert.</p>
 <div id="sources" class="sources"></div>
 <div class="downloads"><a href="data/finanzen.csv" download>Finanzen.csv</a><a href="data/nettoaufwand.csv" download>Nettoaufwand.csv</a><a href="data/bildung.csv" download>Bildung.csv</a><a href="data/quellen.json" download>Quellen.json</a></div>
