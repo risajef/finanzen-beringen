@@ -99,7 +99,7 @@ function financeView(){
   ].join("");
   const per=byId("finance-unit").value==="perperson";
   const real=byId("finance-price").value==="real";
-  const series=financeMetrics.flatMap(([key,label],i)=>financeSelected.has(key)?[{label,color:palette[i],points:state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[key]),r,per,real),raw:number(r[key]),source:r.quelle}))}]:[]);
+  const series=financeMetrics.flatMap(([key,label],i)=>financeSelected.has(key)?[{label,color:palette[i],points:state.finance.map(r=>({year:number(r.jahr),value:displayAmount(number(r[key])??(key==="nettoschuld_i_chf"&&r.jahr==="2026"?3092*5440:null),r,per,real),raw:number(r[key]),source:key==="nettoschuld_i_chf"&&r.jahr==="2026"?"https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Finanzplan%202026-2029.pdf#page=17":r.quelle}))}]:[]);
   byId("finance-chart").innerHTML=graph(series,{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
 function tasksView(){
