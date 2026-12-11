@@ -1,4 +1,5 @@
 "use strict";
+const assetUrl = document.currentScript.src;
 const byId=id=>document.getElementById(id);
 const number=v=>v==null||v===""?null:Number(v);
 const fmt=(v,digits=0)=>v==null||!Number.isFinite(v)?"–":new Intl.NumberFormat("de-CH",{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);
@@ -224,9 +225,36 @@ function sourcesView(){
   }
 }
 async function loadFile(url){
-  const response=await fetch(url);
+  const response=await fetch(new URL(url, assetUrl));
   if(!response.ok)throw new Error("Datei "+url+" konnte nicht geladen werden ("+response.status+").");
   return url.endsWith(".json")?response.json():parseCSV(await response.text());
+}
+function budgetComparison(finance, budgets) {
+  const accounts = new Map(finance
+    .filter(row => row.art === "Rechnung" && number(row.jahresergebnis_chf) !== null)
+    .map(row => [row.jahr, row]));
+  const years = budgets.filter(budget => accounts.has(budget.jahr)).map(budget => {
+    const account = accounts.get(budget.jahr);
+    const planned = number(budget.budget_chf);
+    const actual = number(account.jahresergebnis_chf);
+    return { year: Number(budget.jahr), planned, actual, difference: actual - planned,
+      budgetSource: budget.quelle, accountSource: account.quelle };
+  });
+  if (!years.length) {
+    byId("budget-summary").textContent = "Es liegen keine Jahre mit Budget und Rechnung vor.";
+    return;
+  }
+  const better = years.filter(row => row.difference > 0).length;
+  const average = years.reduce((sum, row) => sum + row.difference, 0) / years.length;
+  byId("budget-summary").textContent = `In ${better} von ${years.length} Jahren lag die Rechnung über dem Budget. Die durchschnittliche Differenz betrug ${money(average)}.`;
+  byId("budget-chart").innerHTML = graph([
+    { label: "Budget", color: palette[1], points: years.map(row => ({ year: row.year, value: row.planned, source: row.budgetSource })) },
+    { label: "Rechnung", color: palette[0], points: years.map(row => ({ year: row.year, value: row.actual, source: row.accountSource })) },
+  ], { label: "Budget und Rechnung im Vergleich", unit: "CHF · nominal" });
+  const linkedAmount = (amount, source) => `<a href="${esc(source)}">${fmt(amount, 2)}</a>`;
+  byId("budget-table").innerHTML = [...years].reverse().map(row =>
+    `<tr><th scope="row">${row.year}</th><td>${linkedAmount(row.planned, row.budgetSource)}</td><td>${linkedAmount(row.actual, row.accountSource)}</td><td>${fmt(row.difference, 2)}</td></tr>`
+  ).join("");
 }
 function comparison(id,data,metrics,defaultMetric,units){
   const names=[...new Set(data.map(row=>row.gemeinde))];
@@ -282,15 +310,17 @@ function planView(data){
 }
 async function main(){
   try{
-    const [finance,tasks,schools,sources,peers,classes,plan]=await Promise.all([
+    const [finance,tasks,schools,sources,peers,classes,plan,budgets]=await Promise.all([
       loadFile("data/finanzen.csv"),loadFile("data/nettoaufwand.csv"),
       loadFile("data/bildung.csv"),loadFile("data/quellen.json"),
-      loadFile("data/gemeindevergleich.csv"),loadFile("data/klassenvergleich.csv"),loadFile("data/finanzplan.csv")
+      loadFile("data/gemeindevergleich.csv"),loadFile("data/klassenvergleich.csv"),loadFile("data/finanzplan.csv"),
+      loadFile("data/budgetvergleich.csv")
     ]);
     Object.assign(state,{finance,tasks,schools,sources,plan,peers});
     const options=byId("school-year");options.replaceChildren();
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
     financeChoices();taskCheckboxes();schoolsView();sourcesView();classComparison(classes);planView(plan);
+    budgetComparison(finance, budgets);
     const financeComparisonMetrics=[["jahresergebnis_chf","Jahresergebnis","ergebnis_quelle"],
       ...balanceMetrics.map(([key,label])=>[key,label,"bilanz_quelle"])];
     const amountUnits=[["einwohner","CHF pro Einwohner"],["million","Mio. CHF"]];

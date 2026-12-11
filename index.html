@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-CH">
+<html class="finance-standalone" lang="de-CH">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="finance-dashboard" lang="de-CH">
 <header class="hero"><div class="wrap">
 <h1>Finanzmonitor Beringen</h1>
 <p class="lead">Gemeindefinanzen, Schulbildung und Nettoaufwand nach Aufgabenbereich im Zeitvergleich.</p>
@@ -40,6 +41,19 @@
 </div>
 <div class="chartbox" id="comparison-chart"></div><div id="comparison-table" class="table-scroll"></div>
 <p class="note">Für Pro-Kopf-Werte gilt die kantonale Einwohnerzahl am Jahresende. Für Beringen 2025 sind dies 5’402 Personen. Die Gemeinderechnung verwendet 5’399. <a href="data/gemeindevergleich.csv" download>Vergleichsdaten als CSV</a></p>
+</section>
+<section id="budget">
+<h2>Budget und Rechnung im Vergleich</h2>
+<p>Die Grafik zeigt das budgetierte und das tatsächliche Jahresergebnis in nominalen Franken. Die Differenz ist Rechnung minus Budget. Ein positiver Wert bedeutet, dass die Rechnung besser ausgefallen ist als budgetiert.</p>
+<p id="budget-summary" class="note"></p>
+<div id="budget-chart" class="chartbox"></div>
+<div class="table-scroll">
+<table aria-label="Jahresergebnis laut Budget und Rechnung in Franken">
+<thead><tr><th scope="col">Jahr</th><th scope="col">Budget (CHF)</th><th scope="col">Rechnung (CHF)</th><th scope="col">Differenz (CHF)</th></tr></thead>
+<tbody id="budget-table"></tbody>
+</table>
+</div>
+<p><a href="data/budgetvergleich.csv" download>Budgetwerte mit Quellen als CSV</a></p>
 </section>
 <section id="finanzplan"><h2>Finanzplan 2027–2030</h2><p>Die Übersicht enthält auch den Budgetstand 2026. Der absolute Betrag der Nettoschuld ist aus gerundeten Pro-Kopf-Werten und der geplanten Einwohnerzahl abgeleitet.</p><div class="controls"><label>Darstellung <select id="plan-unit"><option value="perperson">CHF pro Einwohner</option><option value="million">Mio. CHF</option></select></label></div><div class="chartbox" id="plan-chart"></div><p><a href="https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Finanzplan%202027-2030.pdf#page=17">Amtlicher Finanzplan, S. 17–18</a> · <a href="data/finanzplan.csv">CSV</a></p></section><section id="aufgaben">
 <h2>Entwicklung des Nettoaufwands nach Aufgabe</h2>
@@ -81,5 +95,6 @@
 </section>
 </main>
 <footer><div class="wrap">Offene Finanzdaten für Beringen · <a href="https://github.com/risajef/finanzen-beringen">GitHub Repository</a> · Nicht amtlich</div></footer>
+</div>
 <script defer src="app.js"></script>
 </body></html>

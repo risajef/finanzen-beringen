@@ -71,6 +71,15 @@ assert {(r["jahr"], r["gemeinde"]) for r in comparison} == {
     (str(year), name) for year in range(2023, 2026) for name in names
 }
 finance_by_year = {r["jahr"]: r for r in f}
+budgets = rows("budgetvergleich.csv")
+budget_years = [row["jahr"] for row in budgets]
+assert budget_years == sorted(set(budget_years))
+assert all(str(year) in budget_years for year in range(2018, 2026))
+for row in budgets:
+    year = row["jahr"]
+    account = finance_by_year[year]
+    assert account["art"] == "Rechnung" and num(account["jahresergebnis_chf"]) is not None, year
+    assert math.isfinite(float(row["budget_chf"])) and row["quelle"].startswith("https://"), year
 school_by_year = {r["jahr"]: r for r in school}
 for r in comparison:
     year, name = r["jahr"], r["gemeinde"]
@@ -93,4 +102,5 @@ for r in comparison:
         for field in ("bildungs_nettoaufwand_chf", "schueler_total", "klassen_total"):
             assert num(r[field]) == num(school_by_year[year][field]), (year, field)
 
-print(f"OK: {len(f)} Finanzjahre, {len(tasks)} Nettoaufwandswerte, {len(school)} Schuljahre, {len(comparison)} Gemeindeabschlüsse.")
+print(f"OK: {len(f)} Finanzjahre, {len(budgets)} Budgetvergleiche, {len(tasks)} Nettoaufwandswerte, "
+      f"{len(school)} Schuljahre, {len(comparison)} Gemeindeabschlüsse.")
