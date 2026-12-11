@@ -96,7 +96,6 @@ const financeMetrics=[
   ["nettoschuld_hrm1_chf","Nettoschuld (HRM1)"],["eigenkapital_hrm1_chf","Eigenkapital (HRM1)"],
   ["gesamtaufwand_chf","Gesamtaufwand"],["gesamtertrag_chf","Gesamtertrag"]
 ];
-const historicalDebtColor=palette[financeMetrics.findIndex(([key])=>key==="nettoschuld_hrm1_chf")];
 const defaultFinance=["jahresergebnis_chf","nettoschuld_i_chf","nettoschuld_hrm1_chf"];
 const financeSelected=new Set(defaultFinance);
 function financeChoices(){
@@ -136,12 +135,13 @@ function financeView(){
     const line=seriesFor(current);
     if(line)line.connectFrom=lastPoint(historical);
   }
-  if(seriesFor("nettoschuld_i_chf")&&!real){
+  const netDebtSeries=seriesFor("nettoschuld_i_chf");
+  if(netDebtSeries&&!real){
     const points=state.plan.filter(row=>state.finance.some(finance=>finance.jahr===row.jahr&&finance.art==="Budget")).map(row=>{
       const debt=number(row.nettoschuld_pro_einwohner);
       return {year:number(row.jahr),value:per?debt:debt*number(row.einwohner)/1e6,source:row.quelle+"#page=17"};
     });
-    series.push({label:"Nettoschuld I (Budget)",color:historicalDebtColor,points,connectFrom:lastPoint("nettoschuld_i_chf")});
+    series.push({label:"Nettoschuld I (Budget)",color:netDebtSeries.color,points,connectFrom:lastPoint("nettoschuld_i_chf")});
   }
   byId("finance-chart").innerHTML=graph(series,{label:"Finanzentwicklung",unit:priceUnit(per?"CHF pro Einwohner":"Mio. CHF",real),budget:true});
 }
