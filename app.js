@@ -162,6 +162,11 @@ async function comparison(){
  byId("comparison-chart").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.nettoschuld_i_pro_einwohner_chf)}))})),{label:"Nettoschuld I nach Gemeinde",unit:"CHF pro Einwohner"});
  byId("comparison-table").innerHTML="<table><thead><tr><th>Gemeinde</th><th>2023</th><th>2024</th></tr></thead><tbody>"+names.map(name=>"<tr><td>"+name+"</td>"+[2023,2024].map(y=>"<td>"+fmt(number(data.find(r=>r.gemeinde===name&&number(r.jahr)===y)?.nettoschuld_i_pro_einwohner_chf))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
 }
+async function classComparison(){
+ const data=await loadFile("data/klassenvergleich.csv");
+ const names=[...new Set(data.map(r=>r.gemeinde))];
+ byId("class-comparison").innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r.klassen_total)}))})),{label:"Klassenzahlen im Gemeindevergleich",unit:"Klassen"});
+}
 async function main(){
   try{
     const [finance,tasks,schools,sources]=await Promise.all([
@@ -171,7 +176,7 @@ async function main(){
     Object.assign(state,{finance,tasks,schools,sources});
     const options=byId("school-year");options.replaceChildren();
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
-    financeChoices();taskCheckboxes();schoolsView();sourcesView();await comparison();
+    financeChoices();taskCheckboxes();schoolsView();sourcesView();await comparison();await classComparison();
     byId("finance-all").addEventListener("click",()=>{financeMetrics.forEach(([key])=>financeSelected.add(key));financeChoices();});
     byId("finance-reset").addEventListener("click",()=>{financeSelected.clear();financeSelected.add("gesamtaufwand_chf");financeSelected.add("gesamtertrag_chf");financeChoices();});
     byId("finance-unit").addEventListener("change",financeView);

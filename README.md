@@ -32,7 +32,7 @@ Die Webseite ist als statische **GitHub Page** konzipiert: [Finanzmonitor öffne
 Dieser Quotient umfasst den **gesamten** kommunalen Aufgabenbereich Bildung, einschliesslich schulnaher Ausgaben, und ist keine amtliche Kostenrechnung einer einzelnen Schulklasse. Kalenderjahr und Schuljahr sind nicht deckungsgleich. Die Zahlen sind ein Indikator zum Zeitvergleich.
 
 **Amtlich veröffentlichte kantonale Erhebungsdaten:**
-- 2023/24: 633 Schüler, 35 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
+- 2023/24: 633 Schüler, 34 Klassen (6 Kindergarten, 15 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
 - 2024/25: 637 Schüler, 35 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
 - 2025/26: 638 Schüler, 36 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 2 Sonderklassen).
 
@@ -56,3 +56,6 @@ Mit `python3 scripts/check_data.py` prüfst du grundlegende Rechenidentitäten u
 Das Dashboard benötigt einen Webserver, weil CSV-Dateien mit `fetch` geladen werden. Für die lokale Vorschau: `python3 -m http.server 8000`, dann `http://localhost:8000` öffnen.
 
 **Stand der Daten: 10. Dezember 2026. Keine amtliche Veröffentlichung.**
+
+### Originalstatistiken 2020/21–2025/26
+Alle sechs Jahrgänge aus dem kantonalen Schulstatistik-Archiv wurden für Beringen abgeglichen. Klassentotale: 31, 33, 34, 34, 35, 36. `data/klassenvergleich.csv` enthält zusätzlich die vier Gemeinden; Neunkirch ab 2023 ohne Gesamtzahl wegen GOSU, Neuhausen ohne separat ausgewiesene Einführungsklassen für Fremdsprachige.
