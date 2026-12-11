@@ -1,61 +1,33 @@
 # Finanzmonitor Beringen
 
-Offene Finanzdaten und interaktives Dashboard für die Gemeinde Beringen (SH).
+Offene Finanzdaten und interaktives Dashboard für Beringen (SH). Die statische [GitHub Page](https://risajef.github.io/finanzen-beringen/) wird über `.github/workflows/pages.yml` veröffentlicht.
 
-Die Webseite ist als statische **GitHub Page** konzipiert: [Finanzmonitor öffnen](https://risajef.github.io/finanzen-beringen/). Sie wird über die GitHub-Actions-Datei `.github/workflows/pages.yml` veröffentlicht, sobald in **Settings → Pages → Build and deployment → Source: GitHub Actions** gewählt ist.
-
-## Ansichten
-
-- Jahresergebnisse und Bilanzentwicklung 2012–2027 (Rechnung/Budget deutlich gekennzeichnet)
-- Nettoaufwand nach den zehn HRM-Aufgabenbereichen als interaktives Zeitreihendiagramm
-- Nettoaufwand Bildung pro Schüler und pro Schulklasse
-- Anzahl Schüler und Klassen nach Stufe (Kindergarten, Primar, Real, Sekundar, Sonderklassen)
-- Links zu den kantonalen Statistiken, Gemeinderechnungen, Budget und Finanzplan
-
-## Dateien
+## Daten und Ansichten
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html`, `app.js`, `styles.css` | GitHub-Pages-Dashboard ohne Framework |
-| `data/finanzen.csv` | Gesamtertrag, Aufwand, Jahresergebnis, Vermögen, Schulden, Einwohner |
-| `data/nettoaufwand.csv` | Die zehn Aufgabenbereiche pro Jahr |
-| `data/bildung.csv` | Schüler, Klassen und berechnete Bildungskennzahlen |
-| `data/quellen.json` | Links zu Originaldokumenten und Prüfhinweise |
-| `scripts/check_data.py` | Automatische Datenkonsistenzprüfung |
+| `data/finanzen.csv` | Rechnungsergebnisse 2012–2025, Bilanzpositionen und Schulden, Budgets 2026–2027 |
+| `data/nettoaufwand.csv` | Nettoaufwand für die zehn funktionalen Aufgabenbereiche |
+| `data/bildung.csv` | Schüler, Klassen und Bildungsaufwand in Beringen für 2018/19–2025/26 |
+| `data/gemeindevergleich.csv` | Ergebnis, vier Bilanzpositionen, Nettoschuld I und Bildungsaufwand 2023–2025 für Beringen, Thayngen, Neuhausen am Rheinfall und Neunkirch |
+| `data/klassenvergleich.csv` | Klassenzahlen der vier Gemeinden für 2020/21–2025/26 |
+| `data/finanzplan.csv` | Beringer Finanzplan 2027–2030 mit Budgetstand 2026 |
+| `data/quellen.json` | Links zu den amtlichen Publikationen |
+
+Rechnungen ab 2020 und Budgets stammen aus den Gemeindepublikationen. Für die historischen Abschlüsse dienen kantonale Grunddaten und Funktionstabellen als Quellen. Die Zeilen verweisen auf die verwendeten Originalseiten. Der Wechsel von HRM1 zu HRM2 im Jahr 2020 schränkt die Vergleichbarkeit ein. Die HRM1-Werte für Eigenkapital und Nettoschuld haben eigene Spalten. Beringen fusionierte 2013 mit Guntmadingen.
+
+Nettoschuld I entspricht dem Fremdkapital abzüglich Finanzvermögen. Für den Gemeindevergleich werden die amtlichen kantonalen Einwohnerzahlen zum Jahresende verwendet. Für Beringen 2025 weist die [kantonale Statistik](https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7#page=1) 5’402 Einwohner aus. Die [Gemeinderechnung](https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=52) verwendet 5’399. In Neuhausen sind Teile der Rechnungsübersicht auf ganze Franken gerundet.
+
+Für die inflationsbereinigte Ansicht werden die amtlichen Jahresmittel des Landesindexes der Konsumentenpreise auf 2025 = 100 umgerechnet. Die Gemeindevergleiche sind nominal. [BFS-Datensatz](https://statistik.admin.ch/de/asset/37071049)
 
 ## Schulkosten verstehen
 
-`Kosten pro Schüler = Nettoaufwand des Aufgabenbereichs Bildung im Kalenderjahr / Anzahl Schüler des Schuljahres, das im selben Kalenderjahr beginnt`.
+Der Bildungsaufwand entspricht dem Saldo der Funktion 2 «Bildung» in der Erfolgsrechnung. Die Kennzahlen pro Schüler und pro Klasse teilen den Aufwand des Kalenderjahrs durch die Zahl der Schüler beziehungsweise Klassen im darin beginnenden Schuljahr. Der Aufwand umfasst auch Gebäude, Beiträge an Verbände und weitere Bildungsleistungen. Die Schulstatistik ordnet die Zahlen nach Schulort oder Schulorganisation zu. Dadurch können Gastschüler und verbandsübergreifende Kosten die Quotienten beeinflussen. [Kantonales Schulstatistik-Archiv](https://schule.sh.ch/CMS/Webseite/Schulportal-Kanton-Schaffhausen/Schulorganisation/Sch-lerinnen-und-Sch-ler/Sch-lerstatistik-5811319-DE.html)
 
-`Kosten pro Klasse = derselbe Nettoaufwand / Anzahl Klassen`.
-
-Dieser Quotient umfasst den **gesamten** kommunalen Aufgabenbereich Bildung, einschliesslich schulnaher Ausgaben, und ist keine amtliche Kostenrechnung einer einzelnen Schulklasse. Kalenderjahr und Schuljahr sind nicht deckungsgleich. Die Zahlen sind ein Indikator zum Zeitvergleich.
-
-**Amtlich veröffentlichte kantonale Erhebungsdaten:**
-- 2023/24: 633 Schüler, 34 Klassen (6 Kindergarten, 15 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
-- 2024/25: 637 Schüler, 35 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 1 Sonderklasse).
-- 2025/26: 638 Schüler, 36 Klassen (6 Kindergarten, 16 Primar, 6 Real, 6 Sekundar, 2 Sonderklassen).
-
-Quellen: [Verwaltungsbericht Kanton SH 2023](https://sh.ch/CMS/get/file/0be8ea6d-76bf-41cf-852f-9c7cba9dbb63#page=47), [Verwaltungsbericht Kanton SH 2024](https://sh.ch/CMS/get/file/6d1ea56c-8e0f-41bc-a099-a96c443f2103#page=27), [Verwaltungsbericht 2025](https://sh.ch/CMS/get/file/3f9aec19-acc8-4db8-928d-82e5f88e453f#page=45).
-
-Die früheren Schülerzahlen 2018–2022 sind vorerst aus der ursprünglichen Google-Tabelle übernommen; Klassenanzahlen fehlen, bis sie pro Jahr mit amtlichen Quellen belegt werden können.
-
-## Qualität und Herkunft
-
-- Grundlage ist die Google-Tabelle [Bilanz](https://docs.google.com/spreadsheets/d/1fozR4aMDk4EUMdLx-J3-uOmvE3E-w45Ybo3PBJK0X50/edit) sowie mehrere Gemeinderechnungen aus Google Drive.
-- Die für 2020–2025 publizierten **Bilanz-Kernzahlen** wurden mit den Originalrechnungen abgeglichen. Die vollständige visuelle Einzelprüfung sämtlicher PDFs und Aufgabenwerte ist **noch offen**.
-- Der Nettoaufwand je Aufgabenbereich ist aus der Tabelle übernommen und muss zum Teil noch einzeln überprüft werden.
-- Die Umstellung auf HRM2 2020 schränkt die Vergleichbarkeit zu älteren Jahreszahlen ein.
-- Die kantonalen Klassenzahlen sind laut Kanton vor BFS-Validierung ohne Gewähr. Ihre Klassen entsprechen nicht zwingend Vollzeitpensen.
-- Google-Drive-Kopien der Jahresrechnungen können eine Anmeldung erfordern.
+Der Vergleich pro Einwohner deckt alle vier Gemeinden ab. Für Neunkirch fehlen ab dem Beitritt zur Gemeinsamen Oberstufe Unterklettgau im Schuljahr 2023/24 die gemeindespezifischen Gesamttotale. Bei Neuhausen bleiben separat ausgewiesene Einführungsklassen für Fremdsprachige ausserhalb des Totals. Die Daten für Beringen 2018/19 und 2019/20 stammen aus den kantonalen Verwaltungsberichten. [Verwaltungsbericht 2018](https://sh.ch/CMS/get/file/982836a2-8fbb-4f1e-8d09-cea590739627#page=41) · [Verwaltungsbericht 2019](https://sh.ch/CMS/get/file/7df474aa-2d9b-4068-991d-e2911ec54ffa#page=45)
 
 ## Entwicklung
 
-Mit `python3 scripts/check_data.py` prüfst du grundlegende Rechenidentitäten und Datenstrukturen. Dies ersetzt keine fachliche Revision der Quellendokumente.
+Konsistenzprüfung mit `python3 scripts/check_data.py`. Für die lokale Vorschau den Webserver mit `python3 -m http.server 8000` starten und `http://localhost:8000` öffnen.
 
-Das Dashboard benötigt einen Webserver, weil CSV-Dateien mit `fetch` geladen werden. Für die lokale Vorschau: `python3 -m http.server 8000`, dann `http://localhost:8000` öffnen.
-
-**Stand der Daten: 10. Dezember 2026. Keine amtliche Veröffentlichung.**
-
-### Originalstatistiken 2020/21–2025/26
-Alle sechs Jahrgänge aus dem kantonalen Schulstatistik-Archiv wurden für Beringen abgeglichen. Klassentotale: 31, 33, 34, 34, 35, 36. `data/klassenvergleich.csv` enthält zusätzlich die vier Gemeinden; Neunkirch ab 2023 ohne Gesamtzahl wegen GOSU, Neuhausen ohne separat ausgewiesene Einführungsklassen für Fremdsprachige.
+**Datenstand 11. Dezember 2026. Unabhängige Auswertung amtlicher Daten.**

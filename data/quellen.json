@@ -1,28 +1,37 @@
 {
-  "updated": "2026-12-10",
-  "original_table": "https://docs.google.com/spreadsheets/d/1fozR4aMDk4EUMdLx-J3-uOmvE3E-w45Ybo3PBJK0X50/edit",
+  "updated": "2026-12-11",
   "annual_accounts": {
-    "2020": "https://drive.google.com/file/d/1421_nXgMG6tEDZ8WHphe_COfQAOQLlsD/view",
-    "2021": "https://drive.google.com/file/d/10pKTlWn7CNFc33XW6EDiLV616hNQNCny/view",
-    "2022": "https://drive.google.com/file/d/1Q2hokU-xzrm8eCfEr2ukWaNxTxcSMndd/view",
-    "2023": "https://drive.google.com/file/d/1FrENt0yX-HjltXn5sTbiOlTwGZF0osku/view",
-    "2024": "https://drive.google.com/file/d/1UQE3QeggFJqMFpFQ9sxIpDPplE2MZAXR/view",
-    "2025": "https://drive.google.com/file/d/1X68vgHyN2mTqbzz6aHDPvAZRUDQgY2ed/view"
+    "2012": "https://sh.ch/CMS/get/file/c71408ad-5e02-4ec6-b3d4-39cb76f59a92#page=10",
+    "2013": "https://sh.ch/CMS/get/file/cbc1d6c5-a819-4f88-b3ed-bdb59d76a27f#page=10",
+    "2014": "https://sh.ch/CMS/get/file/5cc5a9c2-e8c6-4b65-a952-7d8b826f54bc#page=10",
+    "2015": "https://sh.ch/CMS/get/file/570ce4ec-ea07-4717-8906-662dab55a8c4#page=10",
+    "2016": "https://sh.ch/CMS/get/file/146afdb2-4145-42ce-adf6-10e8501bb66c#page=10",
+    "2017": "https://sh.ch/CMS/get/file/b23f5635-ac1a-4303-a219-afccfddacb54#page=10",
+    "2018": "https://sh.ch/CMS/get/file/76817c25-28fa-413e-8504-6a397ae3a50e#page=10",
+    "2019": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202020.pdf#page=23",
+    "2020": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202020.pdf",
+    "2021": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202021.pdf",
+    "2022": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202022.pdf",
+    "2023": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202023_definitiv.pdf",
+    "2024": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202024_definitiv.pdf",
+    "2025": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf"
   },
-  "budget2027": "https://drive.google.com/file/d/1WorzNcQRYQMXt8GyXobx4-5ZN2e9kfst/view",
-  "financial_plan2027_2030": "https://drive.google.com/file/d/1s9vPJO1GwcN9PRwXGuELRuSpaujGHMHu/view",
-  "schools": {
-    "2023/24": "https://sh.ch/CMS/get/file/0be8ea6d-76bf-41cf-852f-9c7cba9dbb63#page=47",
-    "2024/25": "https://sh.ch/CMS/get/file/6d1ea56c-8e0f-41bc-a099-a96c443f2103#page=27",
-    "2025/26": "https://sh.ch/CMS/get/file/3f9aec19-acc8-4db8-928d-82e5f88e453f#page=45"
-  },
+  "budget2027": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Budget%202027.pdf",
+  "financial_plan2027_2030": "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Finanzplan%202027-2030.pdf",
   "school_archive": "https://schule.sh.ch/CMS/Webseite/Schulportal-Kanton-Schaffhausen/Schulorganisation/Sch-lerinnen-und-Sch-ler/Sch-lerstatistik-5811319-DE.html",
-  "notes": [
-    "Google Drive-Dokumente benötigen gegebenenfalls Anmeldung.",
-    "Aufgaben-Nettoaufwand und ältere Schülerzahlen stammen aus der privaten Ausgangstabelle und sind noch nicht vollständig mit jedem Originalbeleg abgeglichen.",
-    "Schuldposition Nettoschuld I = Fremdkapital minus Finanzvermögen.",
-    "Der Bildungskostenquotient ist eine Näherung: Bildungsausgaben aus dem Kalenderjahr geteilt durch Klassen beziehungsweise Schüler im darin beginnenden Schuljahr.",
-    "Die Klassenzahlen enthalten Kindergarten, Primar, Real, Sekundarschule und Sonderklassen, nicht Vollzeitäquivalente.",
-    "Die kantonalen Verwaltungsberichte weisen darauf hin, dass ihre Klassenzahlen vor BFS-Validierung ohne Gewähr sind."
-  ]
+  "school_statistics": {
+    "2018": "https://sh.ch/CMS/get/file/982836a2-8fbb-4f1e-8d09-cea590739627#page=41",
+    "2019": "https://sh.ch/CMS/get/file/7df474aa-2d9b-4068-991d-e2911ec54ffa#page=45",
+    "2020": "https://schule.sh.ch/CMS/get/file/f22ef702-a85f-4412-b5c1-fa6013472dfc",
+    "2021": "https://schule.sh.ch/CMS/get/file/b54e6442-9c45-458c-b637-dbf25246b6d0",
+    "2023": "https://schule.sh.ch/CMS/get/file/2c954d11-48d2-4d41-b7e9-cf4c1743fa24",
+    "2022": "https://schule.sh.ch/CMS/get/file/1875b8e2-02a6-4c0e-bc88-be1b084a90e1",
+    "2024": "https://schule.sh.ch/CMS/get/file/b0b4e2b7-f75c-4844-8478-7a78849803d6",
+    "2025": "https://schule.sh.ch/CMS/get/file/6b48e240-9362-48a7-a59c-b9e3145cd8cc"
+  },
+  "consumer_price_index": "https://statistik.admin.ch/de/asset/37071049",
+  "comparison_population": {
+    "2023": "https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14",
+    "2024–2025": "https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7#page=1"
+  }
 }

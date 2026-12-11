@@ -2,6 +2,7 @@
 """Grundprüfung der veröffentlichten CSV-Dateien (ersetzt keine Prüfung von Originalbelegen)."""
 import csv
 import math
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "data"
@@ -16,10 +17,15 @@ def num(value):
 f = rows("finanzen.csv")
 tasks = rows("nettoaufwand.csv")
 school = rows("bildung.csv")
+comparison = rows("gemeindevergleich.csv")
 
 assert [int(r["jahr"]) for r in f] == list(range(2012, 2028))
 assert len(tasks) == 160, f"Erwarte 160 Aufgabenpositionen, gefunden: {len(tasks)}"
 assert len(set((r["jahr"], r["aufgabe"]) for r in tasks)) == len(tasks)
+net_by_year = defaultdict(float)
+for r in tasks:
+    net_by_year[r["jahr"]] += num(r["nettoaufwand_chf"])
+education = {r["jahr"]: r for r in tasks if r["aufgabe"] == "Bildung"}
 
 for r in f:
     expense = num(r["gesamtaufwand_chf"])
@@ -27,6 +33,7 @@ for r in f:
     result = num(r["jahresergebnis_chf"])
     if None not in (expense, income, result):
         assert math.isclose(income - expense, result, abs_tol=1.5), ("Ergebnis", r["jahr"])
+        assert math.isclose(net_by_year[r["jahr"]], -result, abs_tol=1.5), ("Aufgabenbereiche", r["jahr"])
     debt = num(r["fremdkapital_chf"])
     finance_assets = num(r["finanzvermoegen_chf"])
     net_debt = num(r["nettoschuld_i_chf"])
@@ -47,6 +54,7 @@ for r in school:
     if count is not None:
         assert count == sum(num(r[k]) or 0 for k in class_fields), year
     cost = num(r["bildungs_nettoaufwand_chf"])
+    assert cost == num(education[year]["nettoaufwand_chf"]), ("Bildungsaufwand", year)
     if students and cost is not None:
         assert math.isclose(cost / students, num(r["kosten_pro_schueler_chf"]), abs_tol=0.02), year
     if count and cost is not None:
@@ -57,4 +65,32 @@ for year, expected in [(2024, (637, 35)), (2025, (638, 36))]:
     assert (int(r["schueler_total"]), int(r["klassen_total"])) == expected
     assert "kantonale" in r["pruefstatus"]
 
-print(f"OK: {len(f)} Finanzjahre, {len(tasks)} Nettoaufwandswerte, {len(school)} Schuljahre.")
+names = {"Beringen", "Thayngen", "Neuhausen am Rheinfall", "Neunkirch"}
+assert len(comparison) == 12
+assert {(r["jahr"], r["gemeinde"]) for r in comparison} == {
+    (str(year), name) for year in range(2023, 2026) for name in names
+}
+finance_by_year = {r["jahr"]: r for r in f}
+school_by_year = {r["jahr"]: r for r in school}
+for r in comparison:
+    year, name = r["jahr"], r["gemeinde"]
+    financial_assets = num(r["finanzvermoegen_chf"])
+    administrative_assets = num(r["verwaltungsvermoegen_chf"])
+    liabilities = num(r["fremdkapital_chf"])
+    equity = num(r["eigenkapital_chf"])
+    net_debt = num(r["nettoschuld_i_chf"])
+    assert math.isclose(financial_assets + administrative_assets, liabilities + equity, abs_tol=1.5), (year, name, "Bilanz")
+    assert math.isclose(net_debt, liabilities - financial_assets, abs_tol=0.02), (year, name, "Nettoschuld I")
+    assert num(r["einwohner"]) > 0
+    assert math.isclose(num(r["nettoschuld_i_pro_einwohner_chf"]), net_debt / num(r["einwohner"]), abs_tol=0.01)
+    assert all(r[f"{field}_quelle"].startswith("https://") for field in ("ergebnis", "bilanz", "bildungs", "einwohner"))
+    for field in ("schueler_total", "klassen_total"):
+        assert bool(r[field]) == bool(r["schulstatistik_quelle"]) == (name != "Neunkirch"), (year, name, field)
+    if name == "Beringen":
+        for field in ("jahresergebnis_chf", "finanzvermoegen_chf", "verwaltungsvermoegen_chf",
+                      "fremdkapital_chf", "eigenkapital_chf", "nettoschuld_i_chf"):
+            assert num(r[field]) == num(finance_by_year[year][field]), (year, field)
+        for field in ("bildungs_nettoaufwand_chf", "schueler_total", "klassen_total"):
+            assert num(r[field]) == num(school_by_year[year][field]), (year, field)
+
+print(f"OK: {len(f)} Finanzjahre, {len(tasks)} Nettoaufwandswerte, {len(school)} Schuljahre, {len(comparison)} Gemeindeabschlüsse.")
