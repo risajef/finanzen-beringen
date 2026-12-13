@@ -54,6 +54,14 @@ def main():
                     names = sorted(m.filename for m in members if not m.is_dir())
                     if not names:
                         raise ValueError("Empty ZIP archive")
+                    for name in names:
+                        if not name.lower().endswith(".pdf"):
+                            continue
+                        reader = PdfReader(io.BytesIO(archive.read(name)))
+                        for i, page in enumerate(reader.pages, 1):
+                            print(f"BEGIN SCHOOL EXTRACT {url} {name} PAGE {i}")
+                            print(page.extract_text(extraction_mode="layout") or "[no text]")
+                            print("END SCHOOL EXTRACT")
                 current[url] = {"sha256": digest, "format": "zip", "members": names}
                 if old.get(url) != current[url] and not args.record:
                     errors.append(f"New or changed ZIP: {url}")
@@ -61,16 +69,24 @@ def main():
                 continue
             if not data.startswith(b"%PDF-"):
                 raise ValueError("Unsupported document format")
-            count = len(PdfReader(io.BytesIO(data)).pages)
+            reader = PdfReader(io.BytesIO(data))
+            count = len(reader.pages)
             if any(not 1 <= p <= count for p in pages):
                 raise ValueError(f"Invalid page reference: {pages}; PDF has {count} pages")
             digest = hashlib.sha256(data).hexdigest()
             current[url] = {"sha256": digest, "pages": count}
             # Extract the referenced pages for human review; this is not a numeric verification.
-            for page in sorted(pages):
-                if "thayngen.ch/" in url:
+            review_pages = set(pages)
+            if any(host in url for host in ("beringen.ch/", "neuhausen.ch/", "neunkirch.ch/")):
+                # Locate reserve-related rows throughout the accounts, including detailed ledgers.
+                for i, sheet in enumerate(reader.pages, 1):
+                    plain = sheet.extract_text() or ""
+                    if any(term in plain.lower() for term in ("finanzpolitische reserv", "finanzpolitischen reserv", "29400", "3894", "4894")):
+                        review_pages.add(i)
+            for page in sorted(review_pages):
+                if any(host in url for host in ("thayngen.ch/", "beringen.ch/", "neuhausen.ch/", "neunkirch.ch/")):
                     print(f"BEGIN EXTRACT {url} PAGE {page}")
-                    print(PdfReader(io.BytesIO(data)).pages[page-1].extract_text(extraction_mode="layout") or "[no text]")
+                    print(reader.pages[page-1].extract_text(extraction_mode="layout") or "[no text]")
                     print("END EXTRACT")
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
