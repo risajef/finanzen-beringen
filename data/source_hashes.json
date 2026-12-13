@@ -1,0 +1,58 @@
+{
+  "https://neuhausen.ch/fileupload/Jahresrechnung%202023%20genehmigte%20Version.pdf": {
+    "sha256": "a0f2f5e8e2a0a9f4691bd94a090a4789f31b766b22199887a3b07a41f236b38f",
+    "pages": 41
+  },
+  "https://neuhausen.ch/fileupload/Jahresrechnung%202024%20genehmigte%20Version.pdf": {
+    "sha256": "d3bdbc584ba2931a7b85e774c6d458deb5d4c57c4a53e5d5bce065923519d8ce",
+    "pages": 41
+  },
+  "https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf": {
+    "sha256": "32610edd2c41c3e370284a924c241e0e8dbdc2c19b9e05d4266c52ebc7e414c3",
+    "pages": 41
+  },
+  "https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7": {
+    "sha256": "bafe897e0d6ea2c5941f1c44bb461b02e17eaa686d0626e7627bdf45561cbfca",
+    "pages": 1
+  },
+  "https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f": {
+    "sha256": "4e693e73f1c51012f4ceaeb4039fd16749067192b6d52de65a44c5ac68848bde",
+    "pages": 46
+  },
+  "https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2": {
+    "sha256": "fb45ac1900c903e65938baa9612f3c10ae04a2b6648220f6ced64daa0749efb8",
+    "pages": 47
+  },
+  "https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790": {
+    "sha256": "6c1eb78694741e7622f07b240e221e71f695aabdf98bf85ca2c473044110da06",
+    "pages": 148
+  },
+  "https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3": {
+    "sha256": "a51d387ad2b55142baec3e5d2d2ca91b2c1c6dee830ecb4c52e576aacd2ea87c",
+    "pages": 156
+  },
+  "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202023_definitiv.pdf": {
+    "sha256": "9133d373ab391af5e2e782278fbe2f6e3d961ea5d5a113bf412eaae6eb48ba4e",
+    "pages": 50
+  },
+  "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202024_definitiv.pdf": {
+    "sha256": "7b32a4cb01c55fc4df92846cc0137efdac5d45cb004cd284234bc4f5c58e3825",
+    "pages": 52
+  },
+  "https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf": {
+    "sha256": "22c2ef08d9f230723e6576a9c7ce5756198eb3569f2a620485f6a95b934a52ed",
+    "pages": 53
+  },
+  "https://www.neunkirch.ch/public/upload/assets/3395/Abschluss%202023-5%2030.04.2024.pdf?fp=1": {
+    "sha256": "9de554cdceb36d7b082765a56e178b67d035d9f0b4461637dcbd5b7591da87d3",
+    "pages": 110
+  },
+  "https://www.neunkirch.ch/public/upload/assets/3620/Abschluss%202024-5%2029.04.2025.pdf?fp=1": {
+    "sha256": "8b18e3fe25d0891033333566d151502138e5c9ca10928e3b2f3efcbb750aeb64",
+    "pages": 109
+  },
+  "https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1": {
+    "sha256": "3445ddd9e8cf1be1b1d346ed0bf9b388367fcee2b8766aa32ac071433a91325c",
+    "pages": 112
+  }
+}
