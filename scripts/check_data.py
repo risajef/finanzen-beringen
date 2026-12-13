@@ -156,3 +156,22 @@ for r in classes:
         assert num(r["einwohner"]) == num(peer["einwohner"]), r
     assert r["quelle"].startswith("https://") and r["einwohner_quelle"].startswith("https://"), r
 print(f"OK: {len(residence)} Wohnortstatistiken, {len(classes)} Klassenvergleichszeilen.")
+
+# Financial policy reserves: arithmetic and continuity, not an operating result.
+from decimal import Decimal
+reserves = rows("reserven.csv")
+reserve_keys = {(r["jahr"], r["gemeinde"]): r for r in reserves}
+assert len(reserves) == len(reserve_keys) == len(comparison_by_key)
+assert reserve_keys.keys() == comparison_by_key.keys()
+for key, r in reserve_keys.items():
+    start, end, change, result, adjusted = (Decimal(r[k]) for k in (
+        "reserven_anfang_chf", "reserven_ende_chf", "veraenderung_chf",
+        "jahresergebnis_chf", "ergebnis_neutralisierte_bestandsveraenderung_chf"))
+    assert start >= 0 and end >= 0 and end - start == change, key
+    assert result == Decimal(comparison_by_key[key]["jahresergebnis_chf"]), key
+    assert result + change == adjusted, key
+    prior = reserve_keys.get((str(int(key[0])-1), key[1]))
+    if prior:
+        assert Decimal(prior["reserven_ende_chf"]) == start, key
+    assert r["quelle"].startswith("https://"), key
+print(f"OK: {len(reserves)} Reservebestände und rechnerisch neutralisierte Ergebnisse.")
