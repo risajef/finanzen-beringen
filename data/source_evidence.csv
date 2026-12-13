@@ -27,3 +27,14 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2025,Thayngen,einwohner,5939,0,https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7#page=1,Einwohner Jahresende,2026-12-13
 2025,Neuhausen am Rheinfall,einwohner,12222,0,https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7#page=1,Einwohner Jahresende,2026-12-13
 2025,Neunkirch,einwohner,2722,0,https://sh.ch/CMS/get/file/45b10759-22a9-4270-b924-4cf08d6a7ff7#page=1,Einwohner Jahresende,2026-12-13
+2025,Neuhausen am Rheinfall,jahresergebnis_chf,154594,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=4,Gesamtergebnis Rechnung 2025,2026-12-13
+2025,Neuhausen am Rheinfall,finanzvermoegen_chf,117316010,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=5,10 Finanzvermögen Rechnung 2025,2026-12-13
+2025,Neuhausen am Rheinfall,verwaltungsvermoegen_chf,74603024,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=5,14 Verwaltungsvermögen Rechnung 2025,2026-12-13
+2025,Neuhausen am Rheinfall,fremdkapital_chf,80773388,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,20 Fremdkapital (Betrag positiv) Rechnung 2025,2026-12-13
+2025,Neuhausen am Rheinfall,eigenkapital_chf,111145645.97,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,29 Eigenkapital (Betrag positiv) Rechnung 2025,2026-12-13
+2025,Neuhausen am Rheinfall,bildungs_nettoaufwand_chf,19660688,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=16,2 Bildung Nettoergebnis Rechnung 2025,2026-12-13
+2024,Neuhausen am Rheinfall,finanzvermoegen_chf,80772055,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=5,10 Finanzvermögen Rechnung 2024,2026-12-13
+2024,Neuhausen am Rheinfall,verwaltungsvermoegen_chf,70668339,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=5,14 Verwaltungsvermögen Rechnung 2024,2026-12-13
+2024,Neuhausen am Rheinfall,fremdkapital_chf,72022986,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,20 Fremdkapital (Betrag positiv) Rechnung 2024,2026-12-13
+2024,Neuhausen am Rheinfall,eigenkapital_chf,79417409,0.5,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,29 Eigenkapital (Betrag positiv) Rechnung 2024,2026-12-13
+2024,Neuhausen am Rheinfall,bildungs_nettoaufwand_chf,18251449,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=16,2 Bildung Nettoergebnis Rechnung 2024,2026-12-13
