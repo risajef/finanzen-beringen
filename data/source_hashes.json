@@ -84,5 +84,43 @@
       "Sekundarstufe_I_21.01.2025.pdf",
       "Sonderklassen_21.01.2025.pdf"
     ]
+  },
+  "https://sh.ch/CMS/get/file/3043a3ac-0054-4f6a-8f05-619cddd93c10": {
+    "sha256": "698a661ef2f92a8e68510f726c7b0322a40fef8ce070989b11044af8d8762b2b",
+    "pages": 1
+  },
+  "https://sh.ch/CMS/get/file/61cef8ae-f4cb-4e00-9201-53db99dcabde": {
+    "sha256": "52fe7d1ff581f2bea7bdd8f0ef03ca9c66d3e27f6725f89fc630a9c430dc6cd0",
+    "pages": 1
+  },
+  "https://schule.sh.ch/CMS/get/file/1875b8e2-02a6-4c0e-bc88-be1b084a90e1": {
+    "sha256": "6f1bdd1bc81782126cbe97a6e257fbebf853c9a372995f93c68eaffd7d7706e9",
+    "format": "zip",
+    "members": [
+      "Schuelerzahlen_22_23/Kindergarten_04.10.2022.pdf",
+      "Schuelerzahlen_22_23/Primarschulezahlen_04.10.2022.pdf",
+      "Schuelerzahlen_22_23/Sekundarstufe_I_04.10.2022.pdf",
+      "Schuelerzahlen_22_23/Sonderklassen_04.10.2022.pdf"
+    ]
+  },
+  "https://schule.sh.ch/CMS/get/file/b54e6442-9c45-458c-b637-dbf25246b6d0": {
+    "sha256": "34fd71077dbf56ec0dd8c85ac8396787c72ff4d608b3b4d589ccce60584914e1",
+    "format": "zip",
+    "members": [
+      "Schuelerzahlen_21_22/Kindergarten_11.11.2021.pdf",
+      "Schuelerzahlen_21_22/Primarschulezahlen_11.11.2021.pdf",
+      "Schuelerzahlen_21_22/Sekundarstufe_I_11.11.2021.pdf",
+      "Schuelerzahlen_21_22/Sonderklassen_11.11.2021.pdf"
+    ]
+  },
+  "https://schule.sh.ch/CMS/get/file/f22ef702-a85f-4412-b5c1-fa6013472dfc": {
+    "sha256": "eb8498727a2ea32dbd855e9e82773dc33d94c1fe4cc2f4e31720fa57d21a1165",
+    "format": "zip",
+    "members": [
+      "Schuelerzahlen_20_21/Kindergarten_05.10.2020.pdf",
+      "Schuelerzahlen_20_21/Primarschulezahlen_05.10.2020.pdf",
+      "Schuelerzahlen_20_21/Sekundarstufe_I_05.10.2020.pdf",
+      "Schuelerzahlen_20_21/Sonderklassen_05.10.2020.pdf"
+    ]
   }
 }
