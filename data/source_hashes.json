@@ -54,5 +54,35 @@
   "https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1": {
     "sha256": "3445ddd9e8cf1be1b1d346ed0bf9b388367fcee2b8766aa32ac071433a91325c",
     "pages": 112
+  },
+  "https://schule.sh.ch/CMS/get/file/2c954d11-48d2-4d41-b7e9-cf4c1743fa24": {
+    "sha256": "e19023bf5b44c9b9c56fa45ceb0c2e5d6302d016b49d5ee544ad2503876227be",
+    "format": "zip",
+    "members": [
+      "Schuelerzahlen_23_24/Kindergarten_30.10.2023.pdf",
+      "Schuelerzahlen_23_24/Primarschulen_30.10.2023.pdf",
+      "Schuelerzahlen_23_24/Sekundarstufe_I_30.10.2023.pdf",
+      "Schuelerzahlen_23_24/Sonderklassen_30.10.2023.pdf"
+    ]
+  },
+  "https://schule.sh.ch/CMS/get/file/6b48e240-9362-48a7-a59c-b9e3145cd8cc": {
+    "sha256": "f05e035aa7466d0637d309e96270ab24e1eea07fb7464d71896552886cda8da9",
+    "format": "zip",
+    "members": [
+      "Kindergarten_28112025_def.pdf",
+      "Primarschulen_28112025.pdf",
+      "Sekundarstufe_I_28112025.pdf",
+      "Sonderklassen_28112025.pdf"
+    ]
+  },
+  "https://schule.sh.ch/CMS/get/file/b0b4e2b7-f75c-4844-8478-7a78849803d6": {
+    "sha256": "120ff032c78012390768cddefc1e7912b676b9e8b4ba34dcdce3ca2a1a97c8d2",
+    "format": "zip",
+    "members": [
+      "Kindergarten_21.01.2025.pdf",
+      "Primarschulen_21.01.2025.pdf",
+      "Sekundarstufe_I_21.01.2025.pdf",
+      "Sonderklassen_21.01.2025.pdf"
+    ]
   }
 }
