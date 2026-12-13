@@ -25,7 +25,7 @@ def main():
     args = parser.parse_args()
     old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     sources = {}
-    for filename in ("gemeindevergleich.csv", "source_evidence.csv", "schueler_wohnort.csv"):
+    for filename in ("gemeindevergleich.csv", "source_evidence.csv", "schueler_wohnort.csv", "reserven.csv", "klassenvergleich.csv"):
         with (ROOT / "data" / filename).open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 for key, value in row.items():
