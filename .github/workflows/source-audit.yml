@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/check_sources.py'
       - 'data/source_evidence.csv'
+      - 'data/source_hashes.json'
+      - 'data/schueler_wohnort.csv'
       - 'data/gemeindevergleich.csv'
       - '.github/workflows/source-audit.yml'
 permissions:
