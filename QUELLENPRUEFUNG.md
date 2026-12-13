@@ -36,8 +36,8 @@ Die Kennzahl Jahresergebnis plus Bestandsveränderung ist ausdrücklich **kein o
 - `python3 scripts/check_data.py`: Konsistenz, vollständige Kontrollwerte, Klassen- und Wohnortdaten, Reservearithmetik.
 - `python3 -m pip install pypdf`, danach `python3 scripts/check_sources.py`: Abruf, Seitenreferenzen, ZIP-Integrität, SHA-256 und 72 direkte finanzielle Betragsprüfungen.
 - `--record` nur nach bewusster Kontrolle neuer oder geänderter Dokumente.
-- Schul- und Reservewerte sind fachlich aus den extrahierten Tabellen geprüft, nicht vollständig durch spaltengenaue Parser abgesichert.
+- Die Schulstatistik wird zusätzlich direkt aus den sechs ZIP-Archiven geprüft: [Quellenprüflauf Nr. 20](https://github.com/risajef/finanzen-beringen/actions/runs/49130618060) bestätigt 24 von 24 Gemeinde-/Schuljahresdatensätzen einschliesslich der Klassenkomponenten und verfügbaren Schülertotale. Ein direkter Parser für Reservebestände ist implementiert; sein erster integrierter Testlauf Nr. 21 ist noch nicht bestätigt.
 
 ## Verbleibende Grenzen
 
-Jährliche Wohnortzahlen, detaillierte Erfolgsrechnungskonten einzelner Reserveentnahmen und vollständig automatisierte Schul-/Reserveparser bleiben offen. Die geprüften finanziellen Ausgangswerte des Gemeindevergleichs sind abgeschlossen. Die Prüfung ist keine amtliche Revision.
+Jährliche Wohnortzahlen, detaillierte Erfolgsrechnungskonten einzelner Reserveentnahmen und der abschliessende Test der direkten Reservebestandsprüfung bleiben offen. Die geprüften finanziellen Ausgangswerte des Gemeindevergleichs sind abgeschlossen. Die Prüfung ist keine amtliche Revision.
