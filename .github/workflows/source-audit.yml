@@ -1,0 +1,37 @@
+name: Amtliche PDF-Quellen prüfen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/check_sources.py'
+      - 'data/source_evidence.csv'
+      - 'data/gemeindevergleich.csv'
+      - '.github/workflows/source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pypdf
+      - name: PDF-Prüfung
+        run: |
+          set -o pipefail
+          if test -f data/source_hashes.json; then
+            python scripts/check_sources.py | tee source-audit.log
+          else
+            python scripts/check_sources.py --record | tee source-audit.log
+          fi
+      - name: Prüfbericht sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-audit
+          path: |
+            source-audit.log
+            data/source_hashes.json
