@@ -50,8 +50,11 @@ def main():
             print(f"PDF OK: {count} pages {digest} {url}")
         except Exception as exc:
             errors.append(f"{url}: {exc}")
-    if args.record and not errors:
-        MANIFEST.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if args.record:
+        # Keep previously reviewed identities for temporarily unavailable sources.
+        merged = {url: old[url] for url in sources if url in old}
+        merged.update(current)
+        MANIFEST.write_text(json.dumps(merged, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for error in errors:
         print("ERROR:", error)
     return int(bool(errors))
