@@ -38,3 +38,14 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2024,Neuhausen am Rheinfall,fremdkapital_chf,72022986,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,20 Fremdkapital (Betrag positiv) Rechnung 2024,2026-12-13
 2024,Neuhausen am Rheinfall,eigenkapital_chf,79417409,0.5,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=6,29 Eigenkapital (Betrag positiv) Rechnung 2024,2026-12-13
 2024,Neuhausen am Rheinfall,bildungs_nettoaufwand_chf,18251449,0,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=16,2 Bildung Nettoergebnis Rechnung 2024,2026-12-13
+2025,Beringen,jahresergebnis_chf,708994.95,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=14,Gesamtergebnis Rechnung 2025,2026-12-13
+2025,Beringen,finanzvermoegen_chf,30744750.08,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=17,Total Finanzvermögen 31.12.2025,2026-12-13
+2025,Beringen,verwaltungsvermoegen_chf,26259403.01,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=17,Total Verwaltungsvermögen 31.12.2025,2026-12-13
+2025,Beringen,fremdkapital_chf,37756310.69,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=18,Total Fremdkapital 31.12.2025,2026-12-13
+2025,Beringen,eigenkapital_chf,19247842.4,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=42,Total Eigenkapital 31.12.2025,2026-12-13
+2025,Beringen,bildungs_nettoaufwand_chf,8211793.49,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=22,2 Bildung Nettoergebnis Rechnung 2025,2026-12-13
+2024,Beringen,finanzvermoegen_chf,28125899.59,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=17,Total Finanzvermögen 01.01.2025,2026-12-13
+2024,Beringen,verwaltungsvermoegen_chf,27090958.88,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=17,Total Verwaltungsvermögen 01.01.2025,2026-12-13
+2024,Beringen,fremdkapital_chf,36570424.34,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=18,Total Fremdkapital 01.01.2025,2026-12-13
+2024,Beringen,eigenkapital_chf,18646434.13,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=42,Total Eigenkapital 01.01.2025,2026-12-13
+2024,Beringen,bildungs_nettoaufwand_chf,7506917.42,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=22,2 Bildung Nettoergebnis Rechnung 2024,2026-12-13
