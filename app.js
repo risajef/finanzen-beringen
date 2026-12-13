@@ -320,6 +320,18 @@ async function residenceView(){
     }).join("")+'</tbody></table>';
   }catch(e){target.textContent="Wohnortstatistik konnte nicht geladen werden.";console.error(e);}
 }
+async function reservesView(){
+ const target=byId("reserve-table");
+ if(!target)return;
+ try{
+  const data=await loadFile("data/reserven.csv");
+  const names=[...new Set(data.map(r=>r.gemeinde))];
+  for(const [id,key,label] of [["reserve-chart","reserven_ende_chf","Finanzpolitische Reserven per Jahresende"],["reserve-result-chart","ergebnis_neutralisierte_bestandsveraenderung_chf","Ergebnis bei neutralisierter Reservebestandsveränderung"]]){
+   byId(id).innerHTML=graph(names.map((name,i)=>({label:name,color:palette[i],points:data.filter(r=>r.gemeinde===name).map(r=>({year:number(r.jahr),value:number(r[key])/1e6,raw:number(r[key]),source:r.quelle}))})),{label,unit:"Mio. CHF"});
+  }
+  target.innerHTML='<table><thead><tr><th>Jahr</th><th>Gemeinde</th><th>Reserven Ende (CHF)</th><th>Veränderung (CHF)</th><th>Publiziertes Ergebnis (CHF)</th><th>Rechnerisch neutralisiert (CHF)</th><th>Quelle</th></tr></thead><tbody>'+data.map(r=>'<tr><td>'+esc(r.jahr)+'</td><th scope="row">'+esc(r.gemeinde)+'</th>'+["reserven_ende_chf","veraenderung_chf","jahresergebnis_chf","ergebnis_neutralisierte_bestandsveraenderung_chf"].map(k=>'<td>'+fmt(number(r[k]),2)+'</td>').join("")+'<td><a href="'+esc(r.quelle)+'">PDF</a></td></tr>').join("")+'</tbody></table>';
+ }catch(e){target.textContent="Reservedaten konnten nicht geladen werden.";console.error(e);}
+}
 async function main(){
   try{
     const [finance,tasks,schools,sources,peers,classes,plan,budgets]=await Promise.all([
@@ -333,6 +345,7 @@ async function main(){
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
     financeChoices();taskCheckboxes();schoolsView();sourcesView();classComparison(classes);planView(plan);
     budgetComparison(finance, budgets);
+    reservesView();
     residenceView();
     const financeComparisonMetrics=[["jahresergebnis_chf","Jahresergebnis","ergebnis_quelle"],
       ...balanceMetrics.map(([key,label])=>[key,label,"bilanz_quelle"])];
