@@ -124,6 +124,9 @@ for e in evidence:
 assert {(y, n, "einwohner") for y, n in comparison_by_key} <= seen
 assert {(y, n, k) for y, n in comparison_by_key if y in ("2023", "2024")
         for k in ("jahresergebnis_chf", "nettoschuld_i_chf")} <= seen
+financial_fields = ("jahresergebnis_chf", "finanzvermoegen_chf", "verwaltungsvermoegen_chf", "fremdkapital_chf", "eigenkapital_chf", "bildungs_nettoaufwand_chf")
+assert {(y, n, k) for y, n in comparison_by_key for k in financial_fields} <= seen
+assert {(y, n, k) for (y, n), r in comparison_by_key.items() for k in ("schueler_total", "klassen_total") if r[k]} <= seen
 print(f"OK: {len(evidence)} amtliche Kontrollwerte (manuell erfasst).")
 
 # Validate the separate residence series without treating a multi-year mean as annual data.
@@ -170,6 +173,10 @@ for key, r in reserve_keys.items():
     assert start >= 0 and end >= 0 and end - start == change, key
     assert result == Decimal(comparison_by_key[key]["jahresergebnis_chf"]), key
     assert result + change == adjusted, key
+    deposits = Decimal(r["einlagen_bestandsnachweis_chf"])
+    withdrawals = Decimal(r["entnahmen_bestandsnachweis_chf"])
+    assert deposits >= 0 and withdrawals >= 0 and deposits - withdrawals == change, key
+    assert r["erfolgswirksamkeit_status"].strip(), key
     prior = reserve_keys.get((str(int(key[0])-1), key[1]))
     if prior:
         assert Decimal(prior["reserven_ende_chf"]) == start, key
