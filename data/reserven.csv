@@ -1,13 +1,13 @@
-jahr,gemeinde,reserven_anfang_chf,reserven_ende_chf,veraenderung_chf,jahresergebnis_chf,ergebnis_neutralisierte_bestandsveraenderung_chf,quelle
-2023,Beringen,2500000.00,2500000.00,0.00,151917.38,151917.38,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202023_definitiv.pdf#page=39
-2023,Thayngen,12071349.02,11921349.02,-150000.00,158959.12,8959.12,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22
-2023,Neuhausen am Rheinfall,9818000.00,18713999.00,8895999.00,218412,9114411.00,https://neuhausen.ch/fileupload/Jahresrechnung%202023%20genehmigte%20Version.pdf#page=32
-2023,Neunkirch,0.00,0.00,0.00,-296028.31,-296028.31,https://www.neunkirch.ch/public/upload/assets/3395/Abschluss%202023-5%2030.04.2024.pdf?fp=1#page=20
-2024,Beringen,2500000.00,2500000.00,0.00,-647739.59,-647739.59,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202024_definitiv.pdf#page=41
-2024,Thayngen,11921349.02,12921349.02,1000000.00,10722.23,1010722.23,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23
-2024,Neuhausen am Rheinfall,18713999.00,34687199.00,15973200.00,114447,16087647.00,https://neuhausen.ch/fileupload/Jahresrechnung%202024%20genehmigte%20Version.pdf#page=32
-2024,Neunkirch,0.00,0.00,0.00,-217604.38,-217604.38,https://www.neunkirch.ch/public/upload/assets/3620/Abschluss%202024-5%2029.04.2025.pdf?fp=1#page=19
-2025,Beringen,2500000.00,2500000.00,0.00,708994.95,708994.95,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=42
-2025,Thayngen,12921349.02,12280000.00,-641349.02,16204.38,-625144.64,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23
-2025,Neuhausen am Rheinfall,34687199.00,67988999.00,33301800.00,154594,33456394.00,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=32
-2025,Neunkirch,0.00,0.00,0.00,355526.05,355526.05,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18
+jahr,gemeinde,reserven_anfang_chf,reserven_ende_chf,veraenderung_chf,jahresergebnis_chf,ergebnis_neutralisierte_bestandsveraenderung_chf,quelle,einlagen_bestandsnachweis_chf,entnahmen_bestandsnachweis_chf,erfolgswirksamkeit_status
+2023,Beringen,2500000.00,2500000.00,0.00,151917.38,151917.38,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202023_definitiv.pdf#page=39,0.00,0.00,Keine Bestandsbewegung laut Konto 294
+2023,Thayngen,12071349.02,11921349.02,-150000.00,158959.12,8959.12,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22,0.00,150000.00,Abgleich mit ausserordentlichem Nettoergebnis; Einzelkonten nicht separat belegt
+2023,Neuhausen am Rheinfall,9818000.00,18713999.00,8895999.00,218412,9114411.00,https://neuhausen.ch/fileupload/Jahresrechnung%202023%20genehmigte%20Version.pdf#page=32,8895999.00,0.00,Einlagen als Aufwand belegt; Entnahmen nicht separat im Erfolgsausweis abgeglichen
+2023,Neunkirch,0.00,0.00,0.00,-296028.31,-296028.31,https://www.neunkirch.ch/public/upload/assets/3395/Abschluss%202023-5%2030.04.2024.pdf?fp=1#page=20,0.00,0.00,Keine Bestandsbewegung laut Konto 294
+2024,Beringen,2500000.00,2500000.00,0.00,-647739.59,-647739.59,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202024_definitiv.pdf#page=41,0.00,0.00,Keine Bestandsbewegung laut Konto 294
+2024,Thayngen,11921349.02,12921349.02,1000000.00,10722.23,1010722.23,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,1000000.00,0.00,Abgleich mit ausserordentlichem Nettoergebnis; Einzelkonten nicht separat belegt
+2024,Neuhausen am Rheinfall,18713999.00,34687199.00,15973200.00,114447,16087647.00,https://neuhausen.ch/fileupload/Jahresrechnung%202024%20genehmigte%20Version.pdf#page=32,16000000.00,26800.00,Einlagen als Aufwand belegt; Entnahmen nicht separat im Erfolgsausweis abgeglichen
+2024,Neunkirch,0.00,0.00,0.00,-217604.38,-217604.38,https://www.neunkirch.ch/public/upload/assets/3620/Abschluss%202024-5%2029.04.2025.pdf?fp=1#page=19,0.00,0.00,Keine Bestandsbewegung laut Konto 294
+2025,Beringen,2500000.00,2500000.00,0.00,708994.95,708994.95,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=42,0.00,0.00,Keine Bestandsbewegung laut Konto 294
+2025,Thayngen,12921349.02,12280000.00,-641349.02,16204.38,-625144.64,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,1500000.00,2141349.02,Abgleich mit ausserordentlichem Nettoergebnis; Einzelkonten nicht separat belegt
+2025,Neuhausen am Rheinfall,34687199.00,67988999.00,33301800.00,154594,33456394.00,https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=32,38000000.00,4698200.00,Einlagen als Aufwand belegt; Entnahmen nicht separat im Erfolgsausweis abgeglichen
+2025,Neunkirch,0.00,0.00,0.00,355526.05,355526.05,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,0.00,0.00,Keine Bestandsbewegung laut Konto 294
