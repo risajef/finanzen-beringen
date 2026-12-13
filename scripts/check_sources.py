@@ -107,6 +107,7 @@ def check_beringen_neunkirch(reader, url, root):
                 raise ValueError(f"Cannot uniquely locate Beringen 2023 result: {candidates}")
             result_page = candidates[0]
             print(f"Beringen 2023 result page: {result_page}")
+            print(reader.pages[result_page-1].extract_text(extraction_mode="layout") or "")
     else:
         result_page, assets, liabilities, education = {
             2023: (16, 19, 20, 24), 2024: (15, 18, 19, 23),
