@@ -49,3 +49,14 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2024,Beringen,fremdkapital_chf,36570424.34,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=18,Total Fremdkapital 01.01.2025,2026-12-13
 2024,Beringen,eigenkapital_chf,18646434.13,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=42,Total Eigenkapital 01.01.2025,2026-12-13
 2024,Beringen,bildungs_nettoaufwand_chf,7506917.42,0,https://www.beringen.ch/uploads/files/pdf/Beringen%20Online/Dokumente/Finanzen%20Dokumente/Rechnung%202025.pdf#page=22,2 Bildung Nettoergebnis Rechnung 2024,2026-12-13
+2025,Neunkirch,jahresergebnis_chf,355526.05,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=14,Gesamtergebnis Rechnung 2025,2026-12-13
+2025,Neunkirch,finanzvermoegen_chf,23567108.76,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=17,Total Finanzvermögen 31.12.2025,2026-12-13
+2025,Neunkirch,verwaltungsvermoegen_chf,22437631.39,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=17,Total Verwaltungsvermögen 31.12.2025,2026-12-13
+2025,Neunkirch,fremdkapital_chf,18540569.1,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Fremdkapital 31.12.2025,2026-12-13
+2025,Neunkirch,eigenkapital_chf,27464171.05,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Eigenkapital 31.12.2025,2026-12-13
+2025,Neunkirch,bildungs_nettoaufwand_chf,4438006,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=22,2 Bildung Aufwand minus Ertrag Rechnung 2025,2026-12-13
+2024,Neunkirch,finanzvermoegen_chf,23548039.63,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=17,Total Finanzvermögen 01.01.2025,2026-12-13
+2024,Neunkirch,verwaltungsvermoegen_chf,20149708.42,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=17,Total Verwaltungsvermögen 01.01.2025,2026-12-13
+2024,Neunkirch,fremdkapital_chf,16528248.55,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Fremdkapital 01.01.2025,2026-12-13
+2024,Neunkirch,eigenkapital_chf,27169499.5,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Eigenkapital 01.01.2025,2026-12-13
+2024,Neunkirch,bildungs_nettoaufwand_chf,3609742.44,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=22,2 Bildung Aufwand minus Ertrag Rechnung 2024,2026-12-13
