@@ -1,36 +1,43 @@
 # Quellenprüfung Gemeindevergleich – 13. Dezember 2026
 
-## Prüfstand
+## Ergebnis und Umfang
 
-77 amtliche Kontrollwerte in [source_evidence.csv](data/source_evidence.csv). Der Abgleich besteht in [GitHub Actions Nr. 41](https://github.com/risajef/finanzen-beringen/actions/runs/49127679505). Die Prüfsummen von 14 PDFs und drei ZIP-Archiven sind in [source_hashes.json](data/source_hashes.json) festgehalten. Ein Hash bestätigt die Dokumentidentität, nicht die richtige Interpretation der Tabelle.
+Die finanziellen Ausgangswerte in gemeindevergleich.csv für Beringen, Thayngen, Neuhausen am Rheinfall und Neunkirch (2023–2025) wurden mit den Originalrechnungen abgeglichen. [Quellenprüflauf Nr. 19](https://github.com/risajef/finanzen-beringen/actions/runs/49129461976): 72 VALUE OK, 16 PDF OK, 6 ZIP OK, keine Fehler. [Konsistenzprüfung Nr. 64](https://github.com/risajef/finanzen-beringen/actions/runs/49130323768) erfolgreich, einschliesslich Vollständigkeit der Kontrollwerte und Reservearithmetik.
 
-## Finanzwerte
+- [110 amtliche Kontrollwerte](data/source_evidence.csv): 72 Finanzwerte, 12 Einwohnerzahlen, 8 kantonale Nettoschulden und 18 Schüler-/Klassentotale.
+- [22 SHA-256-Prüfsummen](data/source_hashes.json): 16 PDFs und 6 ZIP-Archive. Die Hashes belegen die Dokumentidentität, nicht allein die sachliche Richtigkeit.
+- Die sechs finanziellen Ausgangsgrössen pro Abschluss werden direkt anhand der geprüften PDF-Layouts abgeglichen. Abgeleitete Nettoschulden und Pro-Kopf-Werte werden rechnerisch geprüft.
+- Der Umfang ist der Gemeindevergleich und die ergänzenden Klassen- und Reservedaten, nicht eine vollständige Originalprüfung sämtlicher historischer Beringer Finanzjahre, Budgets oder Finanzpläne.
 
-- Thayngen 2023–2025: Ergebnisse, vier Bilanzpositionen und Bildungsnettoaufwand bestätigt. Die Jahresrechnung 2025 enthält sowohl Rechnung 2025 als auch Rechnung 2024; identische Quellenverweise sind korrekt. [Extrahierte Tabellen](https://github.com/risajef/finanzen-beringen/actions/runs/49126996009/job/151120985932).
-- Beringen, Neuhausen und Neunkirch 2024/25: Ergebnisse (2024 teilweise kantonal gerundet), Bilanzpositionen und Bildungsnettoaufwand gegengeprüft.
-- Neuhausen 2025: Bildungsnettoaufwand um CHF 1 auf CHF 19’660’688 korrigiert.
-- Neuhausen 2024: Kantonal publizierte Nettoschuld I CHF −8’749’070 gegenüber CSV CHF −8’749’069. Rundungsabweichung; die CSV bleibt bis zur Prüfung der ungerundeten Bilanz unverändert.
-- Einwohnerzahlen 2023–2025 aller vier Gemeinden bestätigt.
+## Festgestellte Fehler und Korrekturen
 
-## Finanzpolitische Reserven
-
-Thayngen: Die Veränderung der Reserven (Bilanzkonto 294) beträgt 2023 −150’000, 2024 +1’000’000 und 2025 −641’349.02 CHF (Bestände positiv dargestellt). Das rechnerische Ergebnis nach Neutralisierung dieser Veränderungen beträgt 8’959.12, 1’010’722.23 und −625’144.64 CHF. 2025 stehen ausserordentlichem Aufwand von 1’500’000 CHF ausserordentliche Erträge von 2’141’349.02 CHF gegenüber. Für eine einheitliche Kennzahl sind die zugehörigen Erfolgsrechnungskonten (insbesondere 3894/4894) zu prüfen; Bestandsveränderungen allein sind kein genereller Ersatz.
+| Befund | Massnahme |
+|---|---|
+| Neuhausen Bildungsnettoaufwand 2023: 16’874’537 statt 16’874’538 CHF | Publiziertes Nettoergebnis übernommen ([S. 16](https://neuhausen.ch/fileupload/Jahresrechnung%202023%20genehmigte%20Version.pdf#page=16)). |
+| Neuhausen Bildungsnettoaufwand 2025: 19’660’687 statt 19’660’688 CHF | Publiziertes Nettoergebnis übernommen ([S. 16](https://neuhausen.ch/fileupload/Jahresrechnung%202025.pdf#page=16)). |
+| Thayngen 2024 und 2025 identische Quellenverweise | Kein Fehler: Die Jahresrechnung 2025 enthält beide Rechnungsspalten auf S. 20, 23 und 27. |
+| Beringen 2023 Parser las 124’425.81 CHF aus Vorjahresspalte | Korrigiert. Rechnung 2023 publiziert 151’917 CHF gerundet, CSV 151’917.38 CHF; Toleranz 0.50 CHF. |
+| Neuhausen 2024 Nettoschuld I kantonal −8’749’070 CHF gegenüber CSV −8’749’069 CHF | Abweichung von 1 CHF bei gerundeten Ausgangswerten dokumentiert; keine unbelegte Änderung. |
 
 ## Bildung
 
-Der Bildungsnettoaufwand der Funktion 2 geteilt durch die Schülerzahl des im Rechnungsjahr beginnenden Schuljahres ist kein Mass reiner Unterrichtskosten. Die Website erläutert die Einschränkungen. Wohnort und Schulstandort werden getrennt dargestellt. [Wohnortstatistik](data/schueler_wohnort.csv): Dreijahresdurchschnitt 2022/23–2024/25, nicht als Jahreswert verwendbar. Neunkirchs fehlende Gesamttotale wegen GOSU sind nicht null.
+Schüler- und Klassentotale 2023–2025 für Beringen, Thayngen und Neuhausen wurden anhand der vier PDF-Tabellen pro Schuljahr kontrolliert. Klassenzahlen nach Schulstufe 2020–2025 wurden ebenfalls abgeglichen. Neunkirchs fehlende Oberstufentotale sind durch GOSU begründet und werden nicht als null behandelt. Neuhausens Einführungsklassen werden nicht zusätzlich gezählt.
 
-## Automatische Prüfung
+Der Bildungsnettoaufwand der Funktion 2 umfasst mehr als Unterrichtskosten; das Kalenderjahr wird durch die Schülerzahl des beginnenden Schuljahres geteilt. [Wohnortstatistik](data/schueler_wohnort.csv) separat: Dreijahresdurchschnitt 2022/23–2024/25. Eine geeignete jährliche Wohnortreihe wurde bislang nicht belegt; keine Schätzung oder Vermischung mit Schulortzahlen.
 
-- `python3 scripts/check_data.py`: interne Konsistenz und manuell erfasste Kontrollwerte.
-- `python3 -m pip install pypdf` und `python3 scripts/check_sources.py`: Dokumentabruf, PDF-Seiten, ZIP-Integrität, SHA-256 und Textauszüge zur fachlichen Prüfung.
-- `--record` nur nach bewusster Prüfung neuer bzw. geänderter Dokumente verwenden.
-- Der separate Workflow source-audit.yml stellt Prüfprotokolle als Artefakte bereit. Der Lauf nach Hinterlegung aller 17 Prüfsummen und Erweiterung der Extraktion ist noch nicht bestätigt.
+## Finanzpolitische Reserven
 
-## Noch offen
+[Reservedaten](data/reserven.csv): Konto 294, Anfangs- und Schlussbestände, Einlagen, Entnahmen und rechnerisch neutralisierte Bestandsveränderung für alle zwölf Abschlüsse. Neuhausen 2025: Einlagen 38 Mio. CHF, Entnahmen 4.6982 Mio. CHF, Nettozunahme 33.3018 Mio. CHF. Thayngen 2025: Einlagen 1.5 Mio. CHF und Entnahmen 2’141’349.02 CHF.
 
-- Einzelwerte der Schulstatistik 2023–2025 anhand der extrahierten Tabellen überprüfen, ältere Schuljahre ergänzend prüfen.
-- Jährliche Wohnortzahlen beschaffen, falls verfügbar.
-- Finanzpolitische Reserven anhand der Erfolgsrechnungskonten aller Gemeinden verifizieren und vergleichbar darstellen.
-- Noch fehlende Einzelbelege 2023 für Beringen, Neuhausen und Neunkirch prüfen.
-- Automatisierte layout- und spaltengenaue Betragsprüfung implementieren; Textauszüge allein gelten nicht als automatischer Nachweis.
+Die Kennzahl Jahresergebnis plus Bestandsveränderung ist ausdrücklich **kein operatives Ergebnis**. Neuhausens Einlagen sind als Aufwand belegt; die Erfolgswirksamkeit einzelner Entnahmen und die detaillierten Gegenkonten Thayngens sind nicht vollständig nachgewiesen. Die Unsicherheit steht im CSV. Die Kennzahl wird daher nicht als abschliessend verifiziertes Ergebnis vor erfolgswirksamen Reservebuchungen bezeichnet.
+
+## Reproduzierbarkeit
+
+- `python3 scripts/check_data.py`: Konsistenz, vollständige Kontrollwerte, Klassen- und Wohnortdaten, Reservearithmetik.
+- `python3 -m pip install pypdf`, danach `python3 scripts/check_sources.py`: Abruf, Seitenreferenzen, ZIP-Integrität, SHA-256 und 72 direkte finanzielle Betragsprüfungen.
+- `--record` nur nach bewusster Kontrolle neuer oder geänderter Dokumente.
+- Schul- und Reservewerte sind fachlich aus den extrahierten Tabellen geprüft, nicht vollständig durch spaltengenaue Parser abgesichert.
+
+## Verbleibende Grenzen
+
+Jährliche Wohnortzahlen, detaillierte Erfolgsrechnungskonten einzelner Reserveentnahmen und vollständig automatisierte Schul-/Reserveparser bleiben offen. Die geprüften finanziellen Ausgangswerte des Gemeindevergleichs sind abgeschlossen. Die Prüfung ist keine amtliche Revision.
