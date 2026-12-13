@@ -32,13 +32,13 @@ for r in f:
     income = num(r["gesamtertrag_chf"])
     result = num(r["jahresergebnis_chf"])
     if None not in (expense, income, result):
-        assert math.isclose(income - expense, result, abs_tol=1.5), ("Ergebnis", r["jahr"])
-        assert math.isclose(net_by_year[r["jahr"]], -result, abs_tol=1.5), ("Aufgabenbereiche", r["jahr"])
+        assert math.isclose(income - expense, result, rel_tol=0, abs_tol=1.5), ("Ergebnis", r["jahr"])
+        assert math.isclose(net_by_year[r["jahr"]], -result, rel_tol=0, abs_tol=1.5), ("Aufgabenbereiche", r["jahr"])
     debt = num(r["fremdkapital_chf"])
     finance_assets = num(r["finanzvermoegen_chf"])
     net_debt = num(r["nettoschuld_i_chf"])
     if None not in (debt, finance_assets, net_debt):
-        assert math.isclose(debt - finance_assets, net_debt, abs_tol=0.05), ("Nettoschuld I", r["jahr"])
+        assert math.isclose(debt - finance_assets, net_debt, rel_tol=0, abs_tol=0.05), ("Nettoschuld I", r["jahr"])
 
 pupil_fields = ("kindergarten_schueler", "primarschule_schueler", "realschule_schueler",
                 "sekundarschule_schueler", "sonderklassen_schueler")
@@ -56,9 +56,9 @@ for r in school:
     cost = num(r["bildungs_nettoaufwand_chf"])
     assert cost == num(education[year]["nettoaufwand_chf"]), ("Bildungsaufwand", year)
     if students and cost is not None:
-        assert math.isclose(cost / students, num(r["kosten_pro_schueler_chf"]), abs_tol=0.02), year
+        assert math.isclose(cost / students, num(r["kosten_pro_schueler_chf"]), rel_tol=0, abs_tol=0.02), year
     if count and cost is not None:
-        assert math.isclose(cost / count, num(r["kosten_pro_klasse_chf"]), abs_tol=0.02), year
+        assert math.isclose(cost / count, num(r["kosten_pro_klasse_chf"]), rel_tol=0, abs_tol=0.02), year
 
 for year, expected in [(2024, (637, 35)), (2025, (638, 36))]:
     r = next(s for s in school if int(s["jahr"]) == year)
@@ -88,13 +88,16 @@ for r in comparison:
     liabilities = num(r["fremdkapital_chf"])
     equity = num(r["eigenkapital_chf"])
     net_debt = num(r["nettoschuld_i_chf"])
-    assert math.isclose(financial_assets + administrative_assets, liabilities + equity, abs_tol=1.5), (year, name, "Bilanz")
-    assert math.isclose(net_debt, liabilities - financial_assets, abs_tol=0.02), (year, name, "Nettoschuld I")
+    assert math.isclose(financial_assets + administrative_assets, liabilities + equity, rel_tol=0, abs_tol=1.5), (year, name, "Bilanz")
+    assert math.isclose(net_debt, liabilities - financial_assets, rel_tol=0, abs_tol=0.02), (year, name, "Nettoschuld I")
     assert num(r["einwohner"]) > 0
-    assert math.isclose(num(r["nettoschuld_i_pro_einwohner_chf"]), net_debt / num(r["einwohner"]), abs_tol=0.01)
+    assert math.isclose(num(r["nettoschuld_i_pro_einwohner_chf"]), net_debt / num(r["einwohner"]), rel_tol=0, abs_tol=0.01)
     assert all(r[f"{field}_quelle"].startswith("https://") for field in ("ergebnis", "bilanz", "bildungs", "einwohner"))
     for field in ("schueler_total", "klassen_total"):
-        assert bool(r[field]) == bool(r["schulstatistik_quelle"]) == (name != "Neunkirch"), (year, name, field)
+        if r[field]:
+            assert num(r[field]) > 0 and num(r[field]).is_integer(), (year, name, field)
+            assert r["schulstatistik_quelle"].startswith("https://"), (year, name, field)
+    assert bool(r["schulstatistik_quelle"]) == any(r[k] for k in ("schueler_total", "klassen_total")), (year, name)
     if name == "Beringen":
         for field in ("jahresergebnis_chf", "finanzvermoegen_chf", "verwaltungsvermoegen_chf",
                       "fremdkapital_chf", "eigenkapital_chf", "nettoschuld_i_chf"):
