@@ -220,6 +220,45 @@ def check_school(archive, url, root):
         print(f"SCHOOL VALUE OK: {name} {year} class components and available totals")
 
 
+
+def check_reserves(reader, url, root):
+    """Validate opening and closing balances of account 294 on reviewed pages."""
+    with (root / "data" / "reserven.csv").open(encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if urldefrag(r["quelle"])[0] == url]
+    for r in rows:
+        year, name = int(r["jahr"]), r["gemeinde"]
+        page = int(parse_qs(urldefrag(r["quelle"])[1])["page"][0])
+        layout = reader.pages[page-1].extract_text(extraction_mode="layout") or ""
+        account = "2940" if name == "Beringen" else "294"
+        matches = [m for line in layout.splitlines()
+                   if (m := re.match(rf"^\s*{account}\s+(?:Finanzpolitische Reserve(?:\s+2\))?|Reserven)\s+", line))]
+        if len(matches) != 1:
+            raise ValueError(f"Ambiguous reserve account: {name} {year} page {page}")
+        tail = matches[0].string[matches[0].end():]
+        amounts = [abs(Decimal(s.replace("'", "").replace("’", "")))
+                   for s in re.findall(r"-?\d[\d'’]*(?:\.\d{2})?", tail)]
+        if len(amounts) < 2:
+            raise ValueError(f"Incomplete reserve row: {name} {year}")
+        if name == "Thayngen":
+            if year == 2024:
+                end = amounts[1]
+                # The preceding balance is in the separate 2023 original.
+                start = None
+            else:
+                end, start = amounts[:2]
+        else:
+            start, end = amounts[0], amounts[-1]
+        if end != Decimal(r["reserven_ende_chf"]) or (start is not None and start != Decimal(r["reserven_anfang_chf"])):
+            raise ValueError(f"Reserve balance mismatch: {name} {year}: {start}, {end}")
+        if name == "Neuhausen am Rheinfall":
+            movement = amounts[1:-1]
+            if year == 2023:
+                movement += [Decimal(0)]
+            if movement != [Decimal(r["einlagen_bestandsnachweis_chf"]), Decimal(r["entnahmen_bestandsnachweis_chf"])]:
+                raise ValueError(f"Reserve movement mismatch: {name} {year}")
+        print(f"RESERVE VALUE OK: {name} {year} closing balance and available opening/movement values")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record hashes after reviewing documents")
@@ -297,6 +336,8 @@ def main():
                 check_neuhausen(reader, url, ROOT)
             if ("beringen.ch/" in url or "neunkirch.ch/" in url) and old.get(url) == current[url]:
                 check_beringen_neunkirch(reader, url, ROOT)
+            if old.get(url) == current[url]:
+                check_reserves(reader, url, ROOT)
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
             print(f"PDF OK: {count} pages {digest} {url}")
