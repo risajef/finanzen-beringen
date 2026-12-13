@@ -157,6 +157,69 @@ def check_beringen_neunkirch(reader, url, root):
         print(f"VALUE OK: {name} {year} {field} {actual}")
 
 
+
+def check_school(archive, url, root):
+    """Check class components and published totals against pinned school tables."""
+    with (root / "data" / "klassenvergleich.csv").open(encoding="utf-8", newline="") as f:
+        classes = [r for r in csv.DictReader(f) if r["quelle"] == url]
+    if not classes:
+        raise ValueError("School archive has no mapped comparison rows")
+    with (root / "data" / "gemeindevergleich.csv").open(encoding="utf-8", newline="") as f:
+        peers = {(r["jahr"], r["gemeinde"]): r for r in csv.DictReader(f)}
+    tables = {}
+    for name in archive.namelist():
+        for key, prefix in (("kg", "Kindergarten"), ("pri", "Primar"), ("sec", "Sekundar"), ("special", "Sonderklassen")):
+            if Path(name).name.startswith(prefix) and name.lower().endswith(".pdf"):
+                if key in tables:
+                    raise ValueError(f"Duplicate school table {key}")
+                reader = PdfReader(io.BytesIO(archive.read(name)))
+                if len(reader.pages) != 1:
+                    raise ValueError(f"Unexpected school table page count {name}")
+                tables[key] = reader.pages[0].extract_text(extraction_mode="layout") or ""
+    if set(tables) != {"kg", "pri", "sec", "special"}:
+        raise ValueError("Incomplete school archive")
+    for r in classes:
+        name, year = r["gemeinde"], r["jahr"]
+        short = "Neuhausen" if name.startswith("Neuhausen") else name
+        def school_rows(key):
+            result = []
+            for line in tables[key].splitlines():
+                if re.match(r"^\s*" + re.escape(short) + r"(?:\s|\*)", line):
+                    cells = re.split(r"\s{2,}", line.strip())[1:]
+                    if cells and cells[0].isdigit():
+                        result.append(cells)
+            return result
+        kg, pri, sec, special = (school_rows(k) for k in ("kg", "pri", "sec", "special"))
+        if len(kg) != 1 or len(pri) != 1 or len(kg[0]) != 4 or len(pri[0]) not in (16, 17):
+            raise ValueError(f"Unexpected primary school layout: {name} {year}")
+        if len(sec) != (0 if name == "Neunkirch" and int(year) >= 2023 else 2):
+            raise ValueError(f"Unexpected secondary school rows: {name} {year}")
+        if len(special) != (0 if name == "Neunkirch" else 1):
+            raise ValueError(f"Unexpected special school rows: {name} {year}")
+        special_cells = [int(v) for v in special[0] if v.isdigit()] if special else []
+        sp = special_cells[-4:-2] if short == "Neuhausen" else special_cells[-2:]
+        if not special:
+            sp = [0, 0]
+        if len(sp) != 2:
+            raise ValueError(f"Unexpected special school columns: {name} {year}")
+        parts = {"kindergarten": int(kg[0][-1]), "primar": int(pri[0][-2]),
+                 "real": int(sec[0][-2]) if sec else None,
+                 "sekundar": int(sec[1][-2]) if sec else None, "sonderklassen": sp[1]}
+        for key, value in parts.items():
+            expected = int(r[key]) if r[key] else None
+            if expected != value:
+                raise ValueError(f"School {name} {year} {key}: PDF {value}, CSV {expected}")
+        total = sum(parts.values()) if None not in parts.values() else None
+        if total != (int(r["klassen_total"]) if r["klassen_total"] else None):
+            raise ValueError(f"Class total mismatch: {name} {year}")
+        peer = peers.get((year, name))
+        if peer and sec:
+            pupils = int(kg[0][2]) + int(pri[0][12]) + int(sec[0][6]) + int(sec[1][6]) + sp[0]
+            if pupils != int(peer["schueler_total"]) or total != int(peer["klassen_total"]):
+                raise ValueError(f"School totals mismatch: {name} {year}")
+        print(f"SCHOOL VALUE OK: {name} {year} class components and available totals")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record hashes after reviewing documents")
@@ -200,6 +263,8 @@ def main():
                             print(f"BEGIN SCHOOL EXTRACT {url} {name} PAGE {i}")
                             print(page.extract_text(extraction_mode="layout") or "[no text]")
                             print("END SCHOOL EXTRACT")
+                    if old.get(url, {}).get("sha256") == digest:
+                        check_school(archive, url, ROOT)
                 current[url] = {"sha256": digest, "format": "zip", "members": names}
                 if old.get(url) != current[url] and not args.record:
                     errors.append(f"New or changed ZIP: {url}")
