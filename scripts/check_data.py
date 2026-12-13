@@ -107,3 +107,21 @@ for r in comparison:
 
 print(f"OK: {len(f)} Finanzjahre, {len(budgets)} Budgetvergleiche, {len(tasks)} Nettoaufwandswerte, "
       f"{len(school)} Schuljahre, {len(comparison)} Gemeindeabschlüsse.")
+
+# Independent, manually transcribed official reference figures (not a live PDF check).
+evidence = rows("source_evidence.csv")
+comparison_by_key = {(r["jahr"], r["gemeinde"]): r for r in comparison}
+seen = set()
+for e in evidence:
+    key = (e["jahr"], e["gemeinde"], e["kennzahl"])
+    assert key not in seen, key
+    seen.add(key)
+    actual = num(comparison_by_key[key[:2]][key[2]])
+    expected = num(e["wert"])
+    tolerance = num(e["toleranz"])
+    assert 0 <= tolerance <= 1 and e["quelle"].startswith("https://"), key
+    assert actual is not None and math.isclose(actual, expected, rel_tol=0, abs_tol=tolerance), (key, actual, expected, e["quelle"])
+assert {(y, n, "einwohner") for y, n in comparison_by_key} <= seen
+assert {(y, n, k) for y, n in comparison_by_key if y in ("2023", "2024")
+        for k in ("jahresergebnis_chf", "nettoschuld_i_chf")} <= seen
+print(f"OK: {len(evidence)} amtliche Kontrollwerte (manuell erfasst).")
