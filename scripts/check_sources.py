@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch official PDFs and verify availability, page bounds and document identity.
 
-Requires pypdf. Does NOT verify numeric values or column assignment.
+Requires pypdf. Numeric column checks are implemented for reviewed Thayngen layouts only.
 Run with --record to explicitly accept new documents or changed hashes.
 """
 import argparse
@@ -18,6 +18,40 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "data" / "source_hashes.json"
+
+# Reviewed row labels and numeric column positions in the Thayngen originals.
+# Indices are zero-based among the numeric amounts after the row label.
+from decimal import Decimal
+import re
+
+def check_thayngen(reader, url, root):
+    recent = "0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790" in url
+    years = (2025, 2024) if recent else (2023,)
+    pages = {p: reader.pages[p-1].extract_text(extraction_mode="layout") or ""
+             for p in ((20, 23, 27) if recent else (19, 22, 27))}
+    result_page, balance_page = (20, 23) if recent else (19, 22)
+    with (root / "data" / "gemeindevergleich.csv").open(encoding="utf-8", newline="") as f:
+        expected = {int(r["jahr"]): r for r in csv.DictReader(f) if r["gemeinde"] == "Thayngen"}
+    def amounts(page, pattern):
+        matches = [line for line in pages[page].splitlines() if re.match(pattern, line, re.I)]
+        if len(matches) != 1:
+            raise ValueError(f"Ambiguous Thayngen row: {pattern} on page {page}")
+        return [Decimal(s.replace("’", "").replace("'", "")) for s in
+                re.findall(r"-?\d[\d'’]*\.\d{2}", matches[0])]
+    for y in years:
+        prior = y == 2024
+        result = amounts(result_page, r"^\s*Gesamtergebnis Erfolgsrechnung nach Fonds\s" if recent else r"^\s*Gesamtergebnis Erfolgsrechnung\s")
+        values = {"jahresergebnis_chf": result[2 if prior else 0]}
+        for account, field in ((10, "finanzvermoegen_chf"), (14, "verwaltungsvermoegen_chf"),
+                               (20, "fremdkapital_chf"), (29, "eigenkapital_chf")):
+            values[field] = abs(amounts(balance_page, rf"^\s*{account}\s+")[1 if prior else 0])
+        education = amounts(27, r"^\s*2\s+BILDUNG\s")
+        offset = 4 if prior else 0
+        values["bildungs_nettoaufwand_chf"] = education[offset] - education[offset+1]
+        for field, actual in values.items():
+            if actual != Decimal(expected[y][field]):
+                raise ValueError(f"Thayngen {y} {field}: PDF {actual}, CSV {expected[y][field]}")
+            print(f"VALUE OK: Thayngen {y} {field} {actual}")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -88,6 +122,8 @@ def main():
                     print(f"BEGIN EXTRACT {url} PAGE {page}")
                     print(reader.pages[page-1].extract_text(extraction_mode="layout") or "[no text]")
                     print("END EXTRACT")
+            if "thayngen.ch/" in url and old.get(url) == current[url]:
+                check_thayngen(reader, url, ROOT)
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
             print(f"PDF OK: {count} pages {digest} {url}")
