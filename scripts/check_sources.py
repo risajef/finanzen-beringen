@@ -97,6 +97,16 @@ def check_beringen_neunkirch(reader, url, root):
         assets, liabilities, education = 17, 18, 22
         # The 2024 result is also checked in the 2025 original (prior-year column).
         result_page = 14 if year == 2025 else None
+        if year == 2023:
+            candidates = []
+            for i, sheet in enumerate(reader.pages[:22], 1):
+                layout = sheet.extract_text(extraction_mode="layout") or ""
+                if re.search(r"^\s*Gesamtergebnis Erfolgsrechnung\s+", layout, re.M) and "Gestufter Erfolgsausweis" in layout:
+                    candidates.append(i)
+            if len(candidates) != 1:
+                raise ValueError(f"Cannot uniquely locate Beringen 2023 result: {candidates}")
+            result_page = candidates[0]
+            print(f"Beringen 2023 result page: {result_page}")
     else:
         result_page, assets, liabilities, education = {
             2023: (16, 19, 20, 24), 2024: (15, 18, 19, 23),
