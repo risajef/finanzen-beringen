@@ -9,6 +9,7 @@ import csv
 import hashlib
 import io
 import json
+import zipfile
 from pathlib import Path
 from urllib.parse import urldefrag, parse_qs
 from urllib.request import Request, urlopen
@@ -24,7 +25,7 @@ def main():
     args = parser.parse_args()
     old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     sources = {}
-    for filename in ("gemeindevergleich.csv", "source_evidence.csv"):
+    for filename in ("gemeindevergleich.csv", "source_evidence.csv", "schueler_wohnort.csv"):
         with (ROOT / "data" / filename).open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 for key, value in row.items():
@@ -38,13 +39,39 @@ def main():
         try:
             with urlopen(Request(url, headers={"User-Agent": "Finanzmonitor-Beringen/1.0"}), timeout=30) as response:
                 data = response.read(100 * 1024 * 1024 + 1)
-            if len(data) > 100 * 1024 * 1024 or not data.startswith(b"%PDF-"):
-                raise ValueError("Not a PDF or exceeds size limit")
+            if len(data) > 100 * 1024 * 1024:
+                raise ValueError("Document exceeds size limit")
+            digest = hashlib.sha256(data).hexdigest()
+            if zipfile.is_zipfile(io.BytesIO(data)):
+                if pages:
+                    raise ValueError("PDF page reference points to ZIP archive")
+                with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                    members = archive.infolist()
+                    if sum(m.file_size for m in members) > 250 * 1024 * 1024:
+                        raise ValueError("Archive exceeds uncompressed size limit")
+                    if archive.testzip() is not None:
+                        raise ValueError("Corrupt ZIP archive")
+                    names = sorted(m.filename for m in members if not m.is_dir())
+                    if not names:
+                        raise ValueError("Empty ZIP archive")
+                current[url] = {"sha256": digest, "format": "zip", "members": names}
+                if old.get(url) != current[url] and not args.record:
+                    errors.append(f"New or changed ZIP: {url}")
+                print(f"ZIP OK: {digest} {url} {json.dumps(names, ensure_ascii=False)}")
+                continue
+            if not data.startswith(b"%PDF-"):
+                raise ValueError("Unsupported document format")
             count = len(PdfReader(io.BytesIO(data)).pages)
             if any(not 1 <= p <= count for p in pages):
                 raise ValueError(f"Invalid page reference: {pages}; PDF has {count} pages")
             digest = hashlib.sha256(data).hexdigest()
             current[url] = {"sha256": digest, "pages": count}
+            # Extract the referenced pages for human review; this is not a numeric verification.
+            for page in sorted(pages):
+                if "thayngen.ch/" in url:
+                    print(f"BEGIN EXTRACT {url} PAGE {page}")
+                    print(PdfReader(io.BytesIO(data)).pages[page-1].extract_text(extraction_mode="layout") or "[no text]")
+                    print("END EXTRACT")
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
             print(f"PDF OK: {count} pages {digest} {url}")
