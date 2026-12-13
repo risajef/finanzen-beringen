@@ -2,7 +2,7 @@
 
 ## Bestätigte Kontrollwerte
 
-In data/source_evidence.csv sind 28 unabhängig übertragene amtliche Kontrollwerte dokumentiert: 12 Einwohnerzahlen, 8 Jahresergebnisse und 8 Nettoschulden I. Die kantonalen Zahlen sind auf ganze Franken gerundet. Für Neuhausen 2024 besteht bei der Nettoschuld I eine Abweichung von CHF 1 (CSV −8’749’069, Kanton −8’749’070); bis zur Prüfung der ungerundeten Bilanz bleibt der CSV-Wert erhalten. Die Toleranz von CHF 1 gilt nur für diesen Kontrollwert.
+In data/source_evidence.csv sind 50 unabhängig übertragene amtliche Kontrollwerte dokumentiert: 12 Einwohnerzahlen, 8 kantonale Jahresergebnisse und 8 Nettoschulden I sowie 22 kommunale Originalwerte. Die kantonalen Zahlen sind auf ganze Franken gerundet. Für Neuhausen 2024 besteht bei der Nettoschuld I eine Abweichung von CHF 1 (CSV −8’749’069, Kanton −8’749’070); bis zur Prüfung der ungerundeten Bilanz bleibt der CSV-Wert erhalten. Die Toleranz von CHF 1 gilt nur für diesen Kontrollwert.
 
 ## Thayngen
 
@@ -24,3 +24,9 @@ Der Bildungsnettoaufwand der Funktion 2 geteilt durch die Schülerzahl des im Re
 - PDF-Abruf, Archivierung und SHA-256-Prüfsummen sowie automatisierte Extraktion mit Layoutprüfung ergänzen.
 
 Die automatische Prüfung gleicht die CSV gegen die manuell erfassten amtlichen Referenzwerte ab, lädt aber keine PDFs herunter. Ein bestandener Test bedeutet keine vollständige Originalbelegprüfung.
+
+## Nachprüfung
+
+Beringen: Die Rechnung 2025 wurde über das amtliche Dokumentenverzeichnis gefunden. PDF-Seiten 14, 17, 18, 22 und 42 bestätigen das Ergebnis 2025 und die Bilanz- und Bildungswerte 2024/25. Neuhausen: Originalwerte 2024/25 sind ebenfalls separat hinterlegt; der Bildungsnettoaufwand 2025 wurde um CHF 1 auf CHF 19’660’688 korrigiert. Für die übrigen Gemeinden bleiben die kommunalen Detailbelege offen. Der öffentlich sichtbare Schulvergleich erläutert nun den Unterschied zwischen Wohnort und Schulort.
+
+GitHub Actions Run 49121934440 bestätigte die Konsistenzprüfung nach Einführung der ersten 39 Kontrollwerte; spätere Änderungen benötigen einen eigenen Testlauf.
