@@ -308,6 +308,18 @@ function planView(data){
  const render=()=>{const per=byId("plan-unit").value==="perperson";const metrics=[["nettoschuld_pro_einwohner","Nettoschuld I",17],["darlehen_chf","Darlehensschulden",18],["verwaltungsvermoegen_abschreibbar_chf","Abzuschreibendes Verwaltungsvermögen",18],["jahresergebnis_chf","Jahresergebnis",9]];
  byId("plan-chart").innerHTML=graph(metrics.map(([key,label,page],i)=>({label,color:palette[i],points:data.map(r=>({year:number(r.jahr),value:key==="nettoschuld_pro_einwohner"?(per?number(r[key]):number(r[key])*number(r.einwohner)/1e6):(per?number(r[key])/number(r.einwohner):number(r[key])/1e6),source:r.quelle+"#page="+page}))})),{label:"Finanzplan 2027–2030 mit Budget 2026",unit:per?"CHF pro Einwohner":"Mio. CHF"});};byId("plan-unit").addEventListener("change",render);render();
 }
+async function residenceView(){
+  const target=byId("residence-comparison");
+  if(!target)return;
+  try{
+    const data=await loadFile("data/schueler_wohnort.csv");
+    const max=Math.max(...data.map(r=>number(r.schueler_durchschnitt_gerundet)));
+    target.innerHTML='<table><thead><tr><th>Gemeinde</th><th>Ø Schüler</th><th>Vergleich</th><th>Quelle</th></tr></thead><tbody>'+data.map(r=>{
+      const v=number(r.schueler_durchschnitt_gerundet);
+      return '<tr><th scope="row">'+esc(r.gemeinde)+'</th><td>'+fmt(v)+'</td><td><meter min="0" max="'+max+'" value="'+v+'" aria-label="'+esc(r.gemeinde)+'"></meter></td><td><a href="'+esc(r.quelle)+'">PDF</a></td></tr>';
+    }).join("")+'</tbody></table>';
+  }catch(e){target.textContent="Wohnortstatistik konnte nicht geladen werden.";console.error(e);}
+}
 async function main(){
   try{
     const [finance,tasks,schools,sources,peers,classes,plan,budgets]=await Promise.all([
@@ -321,6 +333,7 @@ async function main(){
     state.schools.filter(r=>number(r.klassen_total)!=null).reverse().forEach(r=>{const option=document.createElement("option");option.value=r.jahr;option.textContent=r.schuljahr;options.append(option);});
     financeChoices();taskCheckboxes();schoolsView();sourcesView();classComparison(classes);planView(plan);
     budgetComparison(finance, budgets);
+    residenceView();
     const financeComparisonMetrics=[["jahresergebnis_chf","Jahresergebnis","ergebnis_quelle"],
       ...balanceMetrics.map(([key,label])=>[key,label,"bilanz_quelle"])];
     const amountUnits=[["einwohner","CHF pro Einwohner"],["million","Mio. CHF"]];
