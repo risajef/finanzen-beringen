@@ -14,6 +14,9 @@ Offene Finanzdaten und interaktives Dashboard für Beringen (SH). Die statische 
 | `data/budgetvergleich.csv` | Budgetierte Jahresergebnisse 2018–2025 mit Originalbelegen. Die Rechnungsergebnisse stammen aus `data/finanzen.csv`. |
 | `data/finanzplan.csv` | Beringer Finanzplan 2027–2030 mit Budgetstand 2026 |
 | `data/source_evidence.csv` | Unabhängig aus amtlichen kantonalen Tabellen übertragene Kontrollwerte mit PDF-Seite und Toleranz |
+| `data/reserven.csv` | Finanzpolitische Reservebestände und rechnerisch neutralisierte Bestandsveränderungen |
+| `data/schueler_wohnort.csv` | Separate mehrjährige Wohnortstatistik |
+| `data/source_hashes.json` | SHA-256 der 22 geprüften Quelldokumente |
 | `data/quellen.json` | Links zu den amtlichen Publikationen |
 
 Rechnungen ab 2020 und Budgets stammen aus den Gemeindepublikationen. Für die historischen Abschlüsse dienen kantonale Grunddaten und Funktionstabellen als Quellen. Die Zeilen verweisen auf die verwendeten Originalseiten. Der Wechsel von HRM1 zu HRM2 im Jahr 2020 schränkt die Vergleichbarkeit ein. Die HRM1-Werte für Eigenkapital und Nettoschuld haben eigene Spalten. Beringen fusionierte 2013 mit Guntmadingen.
@@ -30,6 +33,6 @@ Der Vergleich pro Einwohner deckt alle vier Gemeinden ab. Für Neunkirch fehlen 
 
 ## Entwicklung
 
-Konsistenzprüfung und Abgleich mit manuell erfassten amtlichen Kontrollwerten mit `python3 scripts/check_data.py`. Dies ist keine Live-Prüfung der PDF-Dateien. Siehe [Quellenprüfbericht](QUELLENPRUEFUNG.md). Für die lokale Vorschau den Webserver mit `python3 -m http.server 8000` starten und `http://localhost:8000` öffnen.
+Konsistenzprüfung und Abgleich mit manuell erfassten amtlichen Kontrollwerten mit `python3 scripts/check_data.py`. Die separate Originalbelegprüfung läuft mit `python3 -m pip install pypdf` und `python3 scripts/check_sources.py`. Sie prüft 72 Finanzwerte direkt in den PDFs sowie Seitenreferenzen und Dokumentprüfsummen. Siehe [Quellenprüfbericht](QUELLENPRUEFUNG.md). Für die lokale Vorschau den Webserver mit `python3 -m http.server 8000` starten und `http://localhost:8000` öffnen.
 
-**Datenstand 11. Dezember 2026. Unabhängige Auswertung amtlicher Daten.**
+**Datenstand 13. Dezember 2026. Unabhängige Auswertung amtlicher Daten.**
