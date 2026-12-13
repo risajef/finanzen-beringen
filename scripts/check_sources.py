@@ -10,6 +10,8 @@ import hashlib
 import io
 import json
 import zipfile
+import time
+from urllib.error import URLError, HTTPError
 from pathlib import Path
 from urllib.parse import urldefrag, parse_qs
 from urllib.request import Request, urlopen
@@ -259,6 +261,21 @@ def check_reserves(reader, url, root):
         print(f"RESERVE VALUE OK: {name} {year} closing balance and available opening/movement values")
 
 
+def download_source(url):
+    """Retry transient network errors without accepting changed document hashes."""
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "Finanzmonitor-Beringen/1.0"}), timeout=60) as response:
+                return response.read(100 * 1024 * 1024 + 1)
+        except (URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            print(f"RETRY: {url}: {exc}")
+            time.sleep(2 ** attempt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record hashes after reviewing documents")
@@ -277,8 +294,7 @@ def main():
     errors = []
     for url, pages in sorted(sources.items()):
         try:
-            with urlopen(Request(url, headers={"User-Agent": "Finanzmonitor-Beringen/1.0"}), timeout=30) as response:
-                data = response.read(100 * 1024 * 1024 + 1)
+            data = download_source(url)
             if len(data) > 100 * 1024 * 1024:
                 raise ValueError("Document exceeds size limit")
             digest = hashlib.sha256(data).hexdigest()
