@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch official PDFs and verify availability, page bounds and document identity.
 
-Requires pypdf. Numeric column checks are implemented for reviewed Thayngen and Neuhausen layouts only.
+Requires pypdf. Numeric column checks are implemented for reviewed municipal layouts.
 Run with --record to explicitly accept new documents or changed hashes.
 """
 import argparse
@@ -88,6 +88,54 @@ def check_neuhausen(reader, url, root):
         print(f"VALUE OK: Neuhausen {year} {field} {actual}")
 
 
+
+def check_beringen_neunkirch(reader, url, root):
+    is_beringen = "beringen.ch/" in url
+    name = "Beringen" if is_beringen else "Neunkirch"
+    year = int(re.search(r"(?:Rechnung|Abschluss)%20(20\d{2})", url, re.I).group(1))
+    if is_beringen:
+        assets, liabilities, education = 17, 18, 22
+        # The 2024 result is also checked in the 2025 original (prior-year column).
+        result_page = 14 if year == 2025 else None
+    else:
+        result_page, assets, liabilities, education = {
+            2023: (16, 19, 20, 24), 2024: (15, 18, 19, 23),
+            2025: (14, 17, 18, 22)}[year]
+    with (root / "data" / "gemeindevergleich.csv").open(encoding="utf-8", newline="") as f:
+        expected = {int(r["jahr"]): r for r in csv.DictReader(f) if r["gemeinde"] == name}
+    def amounts(page, pattern):
+        lines = (reader.pages[page-1].extract_text(extraction_mode="layout") or "").splitlines()
+        matches = [line for line in lines if re.match(pattern, line, re.I)]
+        if len(matches) != 1:
+            raise ValueError(f"Ambiguous {name} row {pattern} on page {page}")
+        return [Decimal(s.replace("'", "").replace("’", "")) for s in
+                re.findall(r"-?\d[\d'’]*\.\d{2}", matches[0])]
+    values = {}
+    for page, label, field in (
+        (assets, "Finanzvermögen", "finanzvermoegen_chf"),
+        (assets, "Verwaltungsvermögen", "verwaltungsvermoegen_chf"),
+        (liabilities, "Fremdkapital", "fremdkapital_chf"),
+        (liabilities, "Eigenkapital", "eigenkapital_chf")):
+        a = amounts(page, rf"^\s*Total {label}\s+")
+        if len(a) != 4:
+            raise ValueError(f"Unexpected balance column count for {name} {year} {label}")
+        values[field] = a[3]
+    a = amounts(education, r"^\s*2\s+BILDUNG\s+")
+    values["bildungs_nettoaufwand_chf"] = a[0] - a[1]
+    if result_page:
+        a = amounts(result_page, r"^\s*Gesamtergebnis Erfolgsrechnung\s+")
+        # Neunkirch 2023 text extraction orders the three amounts as prior/current/budget.
+        values["jahresergebnis_chf"] = a[1 if name == "Neunkirch" and year == 2023 else 0]
+        if is_beringen and year == 2025:
+            if a[-1] != Decimal(expected[2024]["jahresergebnis_chf"]):
+                raise ValueError("Beringen 2024 prior-year result mismatch")
+            print("VALUE OK: Beringen 2024 jahresergebnis_chf", a[-1])
+    for field, actual in values.items():
+        if actual != Decimal(expected[year][field]):
+            raise ValueError(f"{name} {year} {field}: PDF {actual}, CSV {expected[year][field]}")
+        print(f"VALUE OK: {name} {year} {field} {actual}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Record hashes after reviewing documents")
@@ -161,6 +209,8 @@ def main():
                 check_thayngen(reader, url, ROOT)
             if "neuhausen.ch/" in url and old.get(url) == current[url]:
                 check_neuhausen(reader, url, ROOT)
+            if ("beringen.ch/" in url or "neunkirch.ch/" in url) and old.get(url) == current[url]:
+                check_beringen_neunkirch(reader, url, ROOT)
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
             print(f"PDF OK: {count} pages {digest} {url}")
