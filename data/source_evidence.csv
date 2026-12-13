@@ -3,7 +3,6 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2023,Beringen,jahresergebnis_chf,151917,0.5,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14,Ergebnis in Fr.,2026-12-13
 2023,Beringen,nettoschuld_i_chf,6730466,0.5,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=16,Nettoschuld I in Fr.,2026-12-13
 2023,Thayngen,einwohner,5786,0,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14,Einwohner Jahresende,2026-12-13
-2023,Thayngen,jahresergebnis_chf,158959,0.5,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14,Ergebnis in Fr.,2026-12-13
 2023,Thayngen,nettoschuld_i_chf,-5718637,0.5,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=16,Nettoschuld I in Fr.,2026-12-13
 2023,Neuhausen am Rheinfall,einwohner,11263,0,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14,Einwohner Jahresende,2026-12-13
 2023,Neuhausen am Rheinfall,jahresergebnis_chf,218412,0.5,https://sh.ch/CMS/get/file/d35eec0f-395f-4794-997c-0a44c65ee7c2#page=14,Ergebnis in Fr.,2026-12-13
@@ -15,7 +14,6 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2024,Beringen,jahresergebnis_chf,-647740,0.5,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=13,Ergebnis in Fr.,2026-12-13
 2024,Beringen,nettoschuld_i_chf,8444525,0.5,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=15,Nettoschuld I in Fr.,2026-12-13
 2024,Thayngen,einwohner,5895,0,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=13,Einwohner Jahresende,2026-12-13
-2024,Thayngen,jahresergebnis_chf,10722,0.5,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=13,Ergebnis in Fr.,2026-12-13
 2024,Thayngen,nettoschuld_i_chf,-3767706,0.5,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=15,Nettoschuld I in Fr.,2026-12-13
 2024,Neuhausen am Rheinfall,einwohner,11848,0,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=13,Einwohner Jahresende,2026-12-13
 2024,Neuhausen am Rheinfall,jahresergebnis_chf,114447,0.5,https://sh.ch/CMS/get/file/a4292675-08fc-486a-9947-75df122d6c1f#page=13,Ergebnis in Fr.,2026-12-13
@@ -60,3 +58,21 @@ jahr,gemeinde,kennzahl,wert,toleranz,quelle,spalte,geprueft_am
 2024,Neunkirch,fremdkapital_chf,16528248.55,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Fremdkapital 01.01.2025,2026-12-13
 2024,Neunkirch,eigenkapital_chf,27169499.5,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=18,Total Eigenkapital 01.01.2025,2026-12-13
 2024,Neunkirch,bildungs_nettoaufwand_chf,3609742.44,0,https://www.neunkirch.ch/public/upload/assets/3837/Jahresrechnung%202025_Detail.pdf?fp=1#page=22,2 Bildung Aufwand minus Ertrag Rechnung 2024,2026-12-13
+2023,Thayngen,jahresergebnis_chf,158959.12,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=19,Gesamtergebnis nach Fonds Rechnung 2023,2026-12-13
+2023,Thayngen,finanzvermoegen_chf,42283557.9,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22,10 Finanzvermögen Rechnung 2023,2026-12-13
+2023,Thayngen,verwaltungsvermoegen_chf,49189306.14,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22,14 Verwaltungsvermögen Rechnung 2023,2026-12-13
+2023,Thayngen,fremdkapital_chf,36564920.51,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22,20 Fremdkapital positiv Rechnung 2023,2026-12-13
+2023,Thayngen,eigenkapital_chf,54907943.53,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=22,29 Eigenkapital positiv Rechnung 2023,2026-12-13
+2023,Thayngen,bildungs_nettoaufwand_chf,8296540.29,0,https://thayngen.ch/CMS/get/file/f2fea535-0804-49b7-bd65-be66b78c84c3#page=27,2 Bildung Aufwand minus Ertrag Rechnung 2023,2026-12-13
+2024,Thayngen,jahresergebnis_chf,10722.23,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=20,Gesamtergebnis nach Fonds Rechnung 2024,2026-12-13
+2024,Thayngen,finanzvermoegen_chf,40155296.83,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,10 Finanzvermögen Rechnung 2024,2026-12-13
+2024,Thayngen,verwaltungsvermoegen_chf,52469434.62,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,14 Verwaltungsvermögen Rechnung 2024,2026-12-13
+2024,Thayngen,fremdkapital_chf,36387590.44,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,20 Fremdkapital positiv Rechnung 2024,2026-12-13
+2024,Thayngen,eigenkapital_chf,56237141.01,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,29 Eigenkapital positiv Rechnung 2024,2026-12-13
+2024,Thayngen,bildungs_nettoaufwand_chf,9022841.9,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=27,2 Bildung Aufwand minus Ertrag Rechnung 2024,2026-12-13
+2025,Thayngen,jahresergebnis_chf,16204.38,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=20,Gesamtergebnis nach Fonds Rechnung 2025,2026-12-13
+2025,Thayngen,finanzvermoegen_chf,44562071.97,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,10 Finanzvermögen Rechnung 2025,2026-12-13
+2025,Thayngen,verwaltungsvermoegen_chf,57627548.63,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,14 Verwaltungsvermögen Rechnung 2025,2026-12-13
+2025,Thayngen,fremdkapital_chf,46484833.16,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,20 Fremdkapital positiv Rechnung 2025,2026-12-13
+2025,Thayngen,eigenkapital_chf,55704787.44,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=23,29 Eigenkapital positiv Rechnung 2025,2026-12-13
+2025,Thayngen,bildungs_nettoaufwand_chf,10076093.79,0,https://thayngen.ch/CMS/get/file/0e9aa6e8-8d73-4e86-bd4c-6ccd9ffe5790#page=27,2 Bildung Aufwand minus Ertrag Rechnung 2025,2026-12-13
