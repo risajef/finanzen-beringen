@@ -125,3 +125,34 @@ assert {(y, n, "einwohner") for y, n in comparison_by_key} <= seen
 assert {(y, n, k) for y, n in comparison_by_key if y in ("2023", "2024")
         for k in ("jahresergebnis_chf", "nettoschuld_i_chf")} <= seen
 print(f"OK: {len(evidence)} amtliche Kontrollwerte (manuell erfasst).")
+
+# Validate the separate residence series without treating a multi-year mean as annual data.
+residence = rows("schueler_wohnort.csv")
+assert len(residence) == len(names)
+assert {r["gemeinde"] for r in residence} == names
+for r in residence:
+    assert (r["schuljahr_von"], r["schuljahr_bis"]) == ("2022/23", "2024/25")
+    total = int(r["schueler_summe"])
+    average = int(r["schueler_durchschnitt_gerundet"])
+    assert total > 0 and abs(total / 3 - average) <= 0.5, r
+    assert r["quelle"].startswith("https://"), r
+
+# Cross-check class totals and population across the published comparison datasets.
+classes = rows("klassenvergleich.csv")
+class_keys = {(r["jahr"], r["gemeinde"]) for r in classes}
+assert len(classes) == len(class_keys)
+assert class_keys == {(str(y), n) for y in range(2020, 2026) for n in names}
+for r in classes:
+    parts = [num(r[k]) for k in ("kindergarten", "primar", "real", "sekundar", "sonderklassen")]
+    assert all(v is None or (v >= 0 and v.is_integer()) for v in parts), r
+    total = num(r["klassen_total"])
+    if total is not None:
+        assert None not in parts and total == sum(parts), r
+    else:
+        assert r["hinweis"] and None in parts, r
+    peer = comparison_by_key.get((r["jahr"], r["gemeinde"]))
+    if peer:
+        assert total == num(peer["klassen_total"]), r
+        assert num(r["einwohner"]) == num(peer["einwohner"]), r
+    assert r["quelle"].startswith("https://") and r["einwohner_quelle"].startswith("https://"), r
+print(f"OK: {len(residence)} Wohnortstatistiken, {len(classes)} Klassenvergleichszeilen.")
