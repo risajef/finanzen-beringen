@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch official PDFs and verify availability, page bounds and document identity.
 
-Requires pypdf. Numeric column checks are implemented for reviewed Thayngen layouts only.
+Requires pypdf. Numeric column checks are implemented for reviewed Thayngen and Neuhausen layouts only.
 Run with --record to explicitly accept new documents or changed hashes.
 """
 import argparse
@@ -52,6 +52,41 @@ def check_thayngen(reader, url, root):
             if actual != Decimal(expected[y][field]):
                 raise ValueError(f"Thayngen {y} {field}: PDF {actual}, CSV {expected[y][field]}")
             print(f"VALUE OK: Thayngen {y} {field} {actual}")
+
+
+def check_neuhausen(reader, url, root):
+    year = int(re.search(r"Jahresrechnung%20(20\d{2})", url).group(1))
+    with (root / "data" / "gemeindevergleich.csv").open(encoding="utf-8", newline="") as f:
+        expected = next(r for r in csv.DictReader(f)
+                        if r["gemeinde"] == "Neuhausen am Rheinfall" and int(r["jahr"]) == year)
+    pages = {p: reader.pages[p-1].extract_text(extraction_mode="layout") or ""
+             for p in (4, 5, 6, 16)}
+    def first_amount(line):
+        match = re.search(r"-?\d[\d'’]*(?:\.\d{2})?", line)
+        if not match:
+            raise ValueError(f"No amount in Neuhausen row: {line}")
+        return Decimal(match.group().replace("'", "").replace("’", ""))
+    def row_amount(page, pattern):
+        matches = [m for line in pages[page].splitlines() if (m := re.match(pattern, line, re.I))]
+        if len(matches) != 1:
+            raise ValueError(f"Ambiguous Neuhausen row: {pattern} on page {page}")
+        return first_amount(matches[0].string[matches[0].end():])
+    values = {"jahresergebnis_chf": row_amount(4, r"^\s*Gesamtergebnis Erfolgsrechnung\s+")}
+    for page, account, label, field in (
+        (5, 10, "Finanzvermögen", "finanzvermoegen_chf"),
+        (5, 14, "Verwaltungsvermögen", "verwaltungsvermoegen_chf"),
+        (6, 20, "Fremdkapital", "fremdkapital_chf"),
+        (6, 29, "Eigenkapital", "eigenkapital_chf")):
+        values[field] = abs(row_amount(page, rf"^\s*{account}\s+{label}\s+"))
+    education = re.search(r"^[ \t]*2\s+BILDUNG[ \t]+[^\n]*\n\s*Nettoergebnis\s+([^\n]+)", pages[16], re.M | re.I)
+    if not education:
+        raise ValueError("Neuhausen education net total not found")
+    values["bildungs_nettoaufwand_chf"] = first_amount(education.group(1))
+    for field, actual in values.items():
+        if actual != Decimal(expected[field]):
+            raise ValueError(f"Neuhausen {year} {field}: PDF {actual}, CSV {expected[field]}")
+        print(f"VALUE OK: Neuhausen {year} {field} {actual}")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -124,6 +159,8 @@ def main():
                     print("END EXTRACT")
             if "thayngen.ch/" in url and old.get(url) == current[url]:
                 check_thayngen(reader, url, ROOT)
+            if "neuhausen.ch/" in url and old.get(url) == current[url]:
+                check_neuhausen(reader, url, ROOT)
             if old.get(url) != current[url] and not args.record:
                 errors.append(f"New or changed PDF: {url}")
             print(f"PDF OK: {count} pages {digest} {url}")
